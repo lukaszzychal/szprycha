@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szprycha — serwis rowerów miejskich i cargo w Gdyni (projekt demonstracyjny)</title>
+  <meta name="description" content="Fikcyjny serwis rowerowy Szprycha w Gdyni — projekt demonstracyjny. Naprawa rowerów miejskich i cargo, cennik przeglądów i napraw, kontakt.">
+  <style>
+    /* Variant A: Enamel Workshop Pegboard (RAL Classic industrial palette approximations) */
+    :root {
+      --color-bg: #1C2023;            /* RAL 7021 Schwarzgrau approx. */
+      --color-surface: #262C31;       /* RAL 7016 Anthrazitgrau approx. */
+      --color-surface-raised: #2D343A;
+      --color-text: #F4EFE6;          /* RAL 9001 Cremeweiss approx. (14.32:1 on bg) */
+      --color-text-muted: #C2BEB6;    /* Lightened RAL 7032 approx. (8.85:1 on bg) */
+      --color-accent: #FF7A3D;        /* RAL 2004/2008 orange approx. (6.33:1 on bg, 6.94:1 with ink) */
+      --color-accent-hover: #FF9361;
+      --color-accent-ink: #14171A;    /* RAL 9004 black approx. */
+      --color-border: #434C54;
+      --color-border-strong: #7A8691; /* 4.42:1 on bg for interactive outlines */
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+
+      --radius-plate: 2px;
+      --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+      scroll-behavior: smooth;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      padding: 0.625rem;
+    }
+
+    ::selection {
+      background-color: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    h1, h2, h3, p, ul, ol, dl, dd, figure {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.625rem 1rem;
+      background-color: var(--color-accent);
+      color: var(--color-accent-ink);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--color-text);
+      transform: translateY(-160%);
+      transition: transform var(--transition-fast);
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      transform: translateY(0);
+      outline: 3px solid var(--color-text);
+      outline-offset: 2px;
+    }
+
+    /* Main steel frame */
+    .workbench-shell {
+      max-width: 77.5rem; /* 1240px */
+      margin: 0 auto;
+      border: 1px solid var(--color-border-strong);
+      background-color: var(--color-bg);
+    }
+
+    /* Top bar */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 0.375rem 0.75rem;
+      background-color: var(--color-surface);
+      border-bottom: 1px solid var(--color-border-strong);
+    }
+
+    .brand-plate {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .brand-wheel {
+      flex-shrink: 0;
+      width: 1.375rem;
+      height: 1.375rem;
+      color: var(--color-accent);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text);
+    }
+
+    .brand-city {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 0.6875rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-plate);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      background-color: var(--color-surface-raised);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    /* Grid panels */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel {
+      padding: 1rem;
+      border-bottom: 1px solid var(--color-border);
+      scroll-margin-top: 1rem;
+    }
+
+    .panel:last-child {
+      border-bottom: 0;
+    }
+
+    .plate-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.375rem 0.75rem;
+      margin-bottom: 0.625rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .plate-code {
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    /* Technical blueprint SVG box */
+    .blueprint-frame {
+      margin-bottom: 0.75rem;
+      padding: 0.375rem 0.625rem;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+      background-image:
+        linear-gradient(to right, rgba(244, 239, 230, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 239, 230, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .cargo-schematic {
+      display: block;
+      width: 100%;
+      height: 4rem; /* 64px on mobile so pricing stays visible on 390x844 */
+      max-width: 100%;
+    }
+
+    .hero-panel h1 {
+      font-size: clamp(1.5rem, 1.25rem + 1.3vw, 2.375rem);
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      color: var(--color-text);
+    }
+
+    .hero-facts {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--color-text-muted);
+      margin-bottom: 0.875rem;
+    }
+
+    .hero-facts strong {
+      color: var(--color-text);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      min-height: 48px;
+      min-width: 44px;
+      padding: 0.75rem 1rem;
+      background-color: var(--color-accent);
+      color: var(--color-accent-ink);
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius-plate);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .cta-primary:hover {
+      background-color: var(--color-accent-hover);
+      border-color: var(--color-text);
+    }
+
+    .cta-primary:active {
+      transform: translateY(1px);
+    }
+
+    .cta-arrow {
+      width: 1.125rem;
+      height: 1.125rem;
+      flex-shrink: 0;
+      transition: transform var(--transition-fast);
+    }
+
+    .cta-primary:hover .cta-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Section headings */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.375rem 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .turnaround-badge {
+      display: inline-block;
+      padding: 0.1875rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-accent);
+    }
+
+    /* Pricing table */
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--color-border-strong);
+      background-color: var(--color-surface);
+    }
+
+    .price-table th,
+    .price-table td {
+      padding: 0.6875rem 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: middle;
+    }
+
+    .price-table thead th {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      background-color: var(--color-bg);
+      text-align: left;
+    }
+
+    .price-table thead th.col-price {
+      text-align: right;
+    }
+
+    .price-table tbody tr {
+      transition: background-color var(--transition-fast);
+    }
+
+    .price-table tbody tr:hover {
+      background-color: var(--color-surface-raised);
+    }
+
+    .price-table tbody tr:last-child th,
+    .price-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .price-table tbody th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.96875rem;
+      color: var(--color-text);
+    }
+
+    .item-index {
+      display: inline-block;
+      min-width: 1.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    .item-note {
+      display: block;
+      padding-left: 1.75rem;
+      margin-top: 0.125rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--color-text-muted);
+    }
+
+    .price-value {
+      text-align: right;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-text);
+    }
+
+    /* How to hand off the bike */
+    .handoff-steps {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.625rem;
+    }
+
+    .handoff-step {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: 0.625rem;
+      align-items: start;
+      padding: 0.75rem;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-accent);
+    }
+
+    .step-number {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-body {
+      font-size: 0.9375rem;
+      color: var(--color-text);
+    }
+
+    .step-body span {
+      display: block;
+      margin-top: 0.125rem;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Contact panel */
+    .contact-panel {
+      background-color: var(--color-surface);
+    }
+
+    .workshop-details {
+      display: grid;
+      gap: 0.625rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+    }
+
+    .detail-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 0.75rem;
+      font-size: 0.9375rem;
+    }
+
+    .detail-term {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .detail-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--color-text);
+    }
+
+    .sample-tag {
+      display: inline-block;
+      margin-left: 0.375rem;
+      padding: 0.0625rem 0.375rem;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 0.625rem;
+    }
+
+    .contact-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 52px;
+      min-width: 44px;
+      padding: 0.75rem 0.875rem;
+      text-decoration: none;
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border-strong);
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-plate);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .contact-action:hover {
+      background-color: var(--color-surface-raised);
+      border-color: var(--color-accent);
+    }
+
+    .action-content {
+      min-width: 0;
+    }
+
+    .action-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .action-target {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-text);
+      overflow-wrap: anywhere;
+    }
+
+    .action-icon {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      color: var(--color-accent);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 0.875rem 1rem;
+      background-color: var(--color-bg);
+      border-top: 1px solid var(--color-border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--color-text-muted);
+    }
+
+    .demo-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.375rem 0.625rem;
+    }
+
+    .demo-flag {
+      display: inline-block;
+      padding: 0.125rem 0.4375rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background-color: var(--color-surface);
+      color: var(--color-accent);
+      border: 1px solid var(--color-accent);
+    }
+
+    /* Desktop decisions (1440px target: 5:7 asymmetric split workbench) */
+    @media (min-width: 60rem) {
+      body {
+        padding: 2rem;
+      }
+
+      .site-header {
+        padding: 0.75rem 1.75rem;
+      }
+
+      .brand-text {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.625rem;
+      }
+
+      .brand-name {
+        font-size: 1.0625rem;
+      }
+
+      .brand-city {
+        padding: 0.125rem 0.4375rem;
+        border: 1px solid var(--color-border);
+        background-color: var(--color-bg);
+      }
+
+      .workbench-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+
+      .panel {
+        padding: 2rem;
+      }
+
+      /* DOM order 1 -> 2 -> 3 -> 4 matches visual Z-pattern reading and keyboard focus order */
+      .hero-panel {
+        grid-column: 1 / 6;
+        border-right: 1px solid var(--color-border-strong);
+        border-bottom: 1px solid var(--color-border-strong);
+      }
+
+      .pricing-panel {
+        grid-column: 6 / 13;
+        border-bottom: 1px solid var(--color-border-strong);
+      }
+
+      .handoff-panel {
+        grid-column: 1 / 6;
+        border-right: 1px solid var(--color-border-strong);
+        border-bottom: 0;
+      }
+
+      .contact-panel {
+        grid-column: 6 / 13;
+        border-bottom: 0;
+      }
+
+      .blueprint-frame {
+        margin-bottom: 1.25rem;
+        padding: 0.875rem 1rem;
+      }
+
+      .cargo-schematic {
+        height: 7.75rem; /* Expanded schematic on desktop workbench */
+      }
+
+      .cta-primary {
+        width: auto;
+        min-width: 15.5rem;
+      }
+
+      .price-table th,
+      .price-table td {
+        padding: 1rem 1.125rem;
+      }
+
+      .contact-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .site-footer {
+        padding: 1rem 2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści głównej</a>
+
+  <div class="workbench-shell">
+    <header class="site-header">
+      <div class="brand-plate">
+        <svg class="brand-wheel" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2.5v7.3M12 14.2v7.3M2.5 12h7.3M14.2 12h7.3M5.3 5.3l5.1 5.1M13.6 13.6l5.1 5.1M18.7 5.3l-5.1 5.1M10.4 13.6l-5.1 5.1" stroke="currentColor" stroke-width="1.3"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Szprycha</span>
+          <span class="brand-city">Gdynia</span>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Nawigacja główna">
+        <a class="nav-link" href="#cennik">Cennik</a>
+        <a class="nav-link" href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="workbench-grid">
+      <section class="panel hero-panel" aria-labelledby="hero-heading">
+        <div class="plate-meta">
+          <span class="plate-code">TABLICA 01 / ZAKRES</span>
+          <span>PON–PT 9:00–17:00</span>
+        </div>
+
+        <div class="blueprint-frame" aria-hidden="true">
+          <svg class="cargo-schematic" viewBox="0 0 380 112" fill="none" aria-hidden="true" focusable="false">
+            <!-- Technical axis lines -->
+            <line x1="12" y1="88" x2="368" y2="88" stroke="#434C54" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="76" y1="18" x2="76" y2="104" stroke="#434C54" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="306" y1="36" x2="306" y2="104" stroke="#434C54" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Rear wheel (26" city/cargo geometry) -->
+            <circle cx="76" cy="68" r="28" stroke="#F4EFE6" stroke-width="2.2"/>
+            <circle cx="76" cy="68" r="23" stroke="#7A8691" stroke-width="1"/>
+            <line x1="76" y1="40" x2="76" y2="96" stroke="#7A8691" stroke-width="1"/>
+            <line x1="48" y1="68" x2="104" y2="68" stroke="#7A8691" stroke-width="1"/>
+            <line x1="56" y1="48" x2="96" y2="88" stroke="#7A8691" stroke-width="1"/>
+            <line x1="96" y1="48" x2="56" y2="88" stroke="#7A8691" stroke-width="1"/>
+            <circle cx="76" cy="68" r="3.5" fill="#FF7A3D"/>
+
+            <!-- Front cargo wheel (20" geometry) -->
+            <circle cx="306" cy="74" r="22" stroke="#F4EFE6" stroke-width="2.2"/>
+            <circle cx="306" cy="74" r="17.5" stroke="#7A8691" stroke-width="1"/>
+            <line x1="306" y1="52" x2="306" y2="96" stroke="#7A8691" stroke-width="1"/>
+            <line x1="284" y1="74" x2="328" y2="74" stroke="#7A8691" stroke-width="1"/>
+            <line x1="290" y1="58" x2="322" y2="90" stroke="#7A8691" stroke-width="1"/>
+            <line x1="322" y1="58" x2="290" y2="90" stroke="#7A8691" stroke-width="1"/>
+            <circle cx="306" cy="74" r="3.2" fill="#FF7A3D"/>
+
+            <!-- Long John cargo bike frame & low loader bed -->
+            <path d="M76 68 L134 68 L118 32 L76 68 Z" stroke="#F4EFE6" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M134 68 L184 28" stroke="#F4EFE6" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M134 68 L192 74 L282 74 L306 74" stroke="#F4EFE6" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M294 38 L306 74" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Saddle, rear rack and handlebars -->
+            <line x1="118" y1="32" x2="113" y2="21" stroke="#F4EFE6" stroke-width="2.2"/>
+            <line x1="104" y1="21" x2="124" y2="21" stroke="#FF7A3D" stroke-width="3" stroke-linecap="round"/>
+            <path d="M54 38 H98 L76 68" stroke="#C2BEB6" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M184 28 L181 16 L170 16" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Cargo box highlighted in safety orange -->
+            <polygon points="190,44 286,48 278,71 196,71" fill="rgba(255, 122, 61, 0.14)" stroke="#FF7A3D" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="216" y1="45" x2="218" y2="71" stroke="#FF7A3D" stroke-width="1.2"/>
+            <line x1="252" y1="47" x2="250" y2="71" stroke="#FF7A3D" stroke-width="1.2"/>
+          </svg>
+        </div>
+
+        <h1 id="hero-heading">Naprawa rowerów miejskich i cargo w Gdyni</h1>
+        <p class="hero-facts">
+          Serwis prowadzi <strong>właścicielka</strong>. Czas realizacji przeglądu: <strong>2 dni robocze</strong>. Przyjęcia na ul. Przykładowej 7 (adres przykładowy), <strong>pon–pt 9:00–17:00</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a class="cta-primary" href="#kontakt">
+            <span>Umów przegląd</span>
+            <svg class="cta-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <section id="cennik" class="panel pricing-panel" aria-labelledby="pricing-heading">
+        <div class="plate-meta">
+          <span class="plate-code">TABLICA 02 / CENNIK</span>
+          <span>STAWKI W ZŁ</span>
+        </div>
+
+        <div class="section-header">
+          <h2 id="pricing-heading" class="section-title">Cennik przeglądów i napraw</h2>
+          <span class="turnaround-badge">Przegląd: 2 dni robocze</span>
+        </div>
+
+        <table class="price-table">
+          <caption class="visually-hidden">Cennik usług serwisu rowerowego Szprycha</caption>
+          <thead>
+            <tr>
+              <th scope="col">Usługa</th>
+              <th scope="col" class="col-price">Cena</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">
+                <span class="item-index">01</span>Przegląd podstawowy
+                <span class="item-note">Czas trwania przeglądu: 2 dni robocze</span>
+              </th>
+              <td class="price-value">149 zł</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <span class="item-index">02</span>Przegląd pełny
+                <span class="item-note">Czas trwania przeglądu: 2 dni robocze</span>
+              </th>
+              <td class="price-value">279 zł</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <span class="item-index">03</span>Centrowanie koła
+              </th>
+              <td class="price-value">60 zł</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <span class="item-index">04</span>Wymiana dętki
+              </th>
+              <td class="price-value">35 zł</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel handoff-panel" aria-labelledby="handoff-heading">
+        <div class="plate-meta">
+          <span class="plate-code">TABLICA 03 / PRZYJĘCIE</span>
+          <span>ROWERY MIEJSKIE I CARGO</span>
+        </div>
+
+        <div class="section-header">
+          <h2 id="handoff-heading" class="section-title">Jak oddać rower do serwisu</h2>
+        </div>
+
+        <ol class="handoff-steps">
+          <li class="handoff-step">
+            <span class="step-number">01</span>
+            <div class="step-body">
+              <strong>Skontaktuj się telefonicznie lub mailowo</strong>
+              <span>Zadzwoń pod numer 500 000 000 albo napisz na serwis@szprycha.example, aby umówić przegląd lub zgłosić naprawę.</span>
+            </div>
+          </li>
+          <li class="handoff-step">
+            <span class="step-number">02</span>
+            <div class="step-body">
+              <strong>Przyprowadź rower pod adres warsztatu</strong>
+              <span>ul. Przykładowa 7, Gdynia (adres przykładowy), w godzinach otwarcia: poniedziałek–piątek 9:00–17:00.</span>
+            </div>
+          </li>
+          <li class="handoff-step">
+            <span class="step-number">03</span>
+            <div class="step-body">
+              <strong>Odbierz gotowy rower w warsztacie</strong>
+              <span>Właścicielka naprawia rowery miejskie i cargo. Przegląd trwa 2 dni robocze.</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="kontakt" class="panel contact-panel" aria-labelledby="contact-heading">
+        <div class="plate-meta">
+          <span class="plate-code">TABLICA 04 / KONTAKT</span>
+          <span>DANE PRZYKŁADOWE</span>
+        </div>
+
+        <div class="section-header">
+          <h2 id="contact-heading" class="section-title">Umów przegląd — dane kontaktowe</h2>
+        </div>
+
+        <dl class="workshop-details">
+          <div class="detail-row">
+            <dt class="detail-term">Adres</dt>
+            <dd class="detail-value">ul. Przykładowa 7, Gdynia<span class="sample-tag">przykładowy</span></dd>
+          </div>
+          <div class="detail-row">
+            <dt class="detail-term">Godziny</dt>
+            <dd class="detail-value">pon–pt 9:00–17:00</dd>
+          </div>
+          <div class="detail-row">
+            <dt class="detail-term">Zakres</dt>
+            <dd class="detail-value">rowery miejskie i cargo</dd>
+          </div>
+        </dl>
+
+        <div class="contact-links">
+          <a class="contact-action" href="tel:500000000">
+            <span class="action-content">
+              <span class="action-label">Zadzwoń (nr przykładowy)</span>
+              <span class="action-target">500 000 000</span>
+            </span>
+            <svg class="action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <a class="contact-action" href="mailto:serwis@szprycha.example">
+            <span class="action-content">
+              <span class="action-label">Napisz e-mail (przykładowy)</span>
+              <span class="action-target">serwis@szprycha.example</span>
+            </span>
+            <svg class="action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="18" height="14" rx="1" stroke="currentColor" stroke-width="2"/>
+              <path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="demo-notice">
+        <span class="demo-flag">Projekt demonstracyjny</span>
+        <span>Serwis rowerowy „Szprycha” w Gdyni jest fikcyjny, a podany adres (ul. Przykładowa 7) oraz dane kontaktowe (500 000 000, serwis@szprycha.example) są przykładowe.</span>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

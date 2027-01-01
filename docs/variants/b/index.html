@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szprycha — serwis rowerów miejskich i cargo w Gdyni (projekt demonstracyjny)</title>
+  <meta name="description" content="Fikcyjny serwis rowerowy Szprycha w Gdyni — projekt demonstracyjny. Naprawa rowerów miejskich i cargo, cennik przeglądów i napraw, kontakt.">
+  <style>
+    /* Variant B: Gdynia Modernist Poster (limestone plaster, Baltic navy & marine oxide red approximations) */
+    :root {
+      --color-bg: #F6F3EB;            /* Gdynia mineral plaster approx. */
+      --color-surface: #EAE4D6;       /* Terrazzo stone approx. */
+      --color-surface-strong: #DFD7C5;
+      --color-ink: #0F2742;           /* Baltic port sign navy approx. (13.63:1 on bg, 11.93:1 on surface) */
+      --color-ink-muted: #354F6B;     /* Maritime slate approx. (7.62:1 on bg, 6.66:1 on surface) */
+      --color-accent: #B8331D;        /* Marine iron-oxide red approx. (5.37:1 on bg, 5.63:1 with light ink) */
+      --color-accent-hover: #942614;
+      --color-accent-ink: #FAF8F4;
+      --color-rule-soft: #62778F;     /* 4.31:1 on bg */
+
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --font-sans: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+      --transition-base: 180ms ease-out;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+      scroll-behavior: smooth;
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+      padding: 0.75rem 0.875rem 1.5rem;
+    }
+
+    ::selection {
+      background-color: var(--color-ink);
+      color: var(--color-bg);
+    }
+
+    h1, h2, h3, p, ul, ol, dl, dd {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.625rem 1rem;
+      background-color: var(--color-ink);
+      color: var(--color-bg);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--color-accent);
+      transform: translateY(-160%);
+      transition: transform var(--transition-base);
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      transform: translateY(0);
+    }
+
+    /* Poster frame with double printer rule at the top */
+    .poster-frame {
+      max-width: 73.75rem; /* 1180px */
+      margin: 0 auto;
+      border-top: 4px solid var(--color-ink);
+      padding-top: 0.25rem;
+    }
+
+    .poster-inner {
+      border-top: 1.5px solid var(--color-ink);
+      border-bottom: 4px solid var(--color-ink);
+    }
+
+    /* Masthead */
+    .poster-masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.4375rem 0;
+      border-bottom: 1.5px solid var(--color-ink);
+    }
+
+    .masthead-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .masthead-mark {
+      flex-shrink: 0;
+      width: 1.375rem;
+      height: 1.375rem;
+      color: var(--color-accent);
+    }
+
+    .masthead-wordmark {
+      font-family: var(--font-serif);
+      font-size: 1.3125rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--color-ink);
+    }
+
+    .masthead-subline {
+      display: none;
+    }
+
+    .poster-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .poster-nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 0.625rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--color-ink);
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--transition-base), color var(--transition-base);
+    }
+
+    .poster-nav-link:hover {
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent);
+    }
+
+    /* Main editorial composition */
+    .poster-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Column 1: Lead / What we repair */
+    .poster-lead {
+      padding: 1.125rem 0;
+    }
+
+    .kicker {
+      display: block;
+      margin-bottom: 0.375rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .poster-lead h1 {
+      font-size: clamp(1.8125rem, 1.35rem + 2vw, 3.125rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.625rem;
+      color: var(--color-ink);
+    }
+
+    .lead-copy {
+      font-size: 0.96875rem;
+      line-height: 1.48;
+      color: var(--color-ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    .lead-copy strong {
+      color: var(--color-ink);
+      font-weight: 700;
+    }
+
+    /* Streamline Gdynia rounded top-right corner on CTA */
+    .poster-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      min-height: 48px;
+      min-width: 44px;
+      padding: 0.75rem 1.125rem;
+      background-color: var(--color-accent);
+      color: var(--color-accent-ink);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--color-ink);
+      border-radius: 0 1.125rem 0 0;
+      transition: background-color var(--transition-base);
+    }
+
+    .poster-cta:hover {
+      background-color: var(--color-accent-hover);
+    }
+
+    .cta-glyph {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    /* Column 2: Pricing in terrazzo streamline block */
+    .poster-pricing {
+      padding: 1.125rem;
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-ink);
+      border-radius: 0 1.75rem 0 0;
+      scroll-margin-top: 1rem;
+    }
+
+    .pricing-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 0.75rem;
+      padding-bottom: 0.625rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1.5px solid var(--color-ink);
+    }
+
+    .section-heading {
+      font-size: clamp(1.3125rem, 1.15rem + 0.6vw, 1.75rem);
+      line-height: 1.18;
+      font-weight: 700;
+    }
+
+    .pricing-note {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .poster-tariff {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .poster-tariff tr {
+      border-bottom: 1px dashed var(--color-rule-soft);
+    }
+
+    .poster-tariff tr:last-child {
+      border-bottom: 0;
+    }
+
+    .poster-tariff th,
+    .poster-tariff td {
+      padding: 0.6875rem 0;
+      vertical-align: baseline;
+    }
+
+    .poster-tariff tbody th {
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.96875rem;
+      font-weight: 700;
+      color: var(--color-ink);
+      padding-right: 0.75rem;
+    }
+
+    .tariff-subnote {
+      display: block;
+      margin-top: 0.125rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-ink-muted);
+    }
+
+    .tariff-amount {
+      text-align: right;
+      white-space: nowrap;
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.55rem);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--color-ink);
+    }
+
+    /* Column 3: Handoff & Direct Contact */
+    .poster-logistics {
+      padding: 1.25rem 0 1rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .handoff-block {
+      padding-bottom: 1.125rem;
+      border-bottom: 1.5px solid var(--color-ink);
+    }
+
+    .roman-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 0.75rem;
+      display: grid;
+      gap: 0.6875rem;
+    }
+
+    .roman-item {
+      display: grid;
+      grid-template-columns: 2.125rem minmax(0, 1fr);
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    .roman-numeral {
+      font-family: var(--font-serif);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    .roman-text {
+      font-size: 0.9375rem;
+      color: var(--color-ink);
+    }
+
+    .roman-text span {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--color-ink-muted);
+    }
+
+    .contact-block {
+      scroll-margin-top: 1rem;
+    }
+
+    .address-summary {
+      margin-top: 0.625rem;
+      margin-bottom: 0.875rem;
+      padding-left: 0.75rem;
+      border-left: 3px solid var(--color-ink);
+      font-size: 0.9375rem;
+      color: var(--color-ink);
+    }
+
+    .address-summary p + p {
+      margin-top: 0.25rem;
+      color: var(--color-ink-muted);
+    }
+
+    .poster-contacts {
+      display: grid;
+      gap: 0.625rem;
+    }
+
+    .poster-contact-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 52px;
+      min-width: 44px;
+      padding: 0.625rem 0.9375rem;
+      text-decoration: none;
+      background-color: var(--color-bg);
+      border: 1.5px solid var(--color-ink);
+      transition: background-color var(--transition-base), border-color var(--transition-base);
+    }
+
+    .poster-contact-link:hover {
+      background-color: var(--color-surface);
+      border-color: var(--color-accent);
+    }
+
+    .contact-caption {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-ink-muted);
+    }
+
+    .contact-value {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--color-ink);
+      overflow-wrap: anywhere;
+    }
+
+    /* Footer colophon */
+    .poster-colophon {
+      padding: 0.875rem 0 0.75rem;
+      border-top: 1.5px solid var(--color-ink);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--color-ink-muted);
+    }
+
+    .poster-colophon strong {
+      color: var(--color-ink);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+
+    /* Desktop decisions (1440px target: full-width poster masthead + 3 architectural columns) */
+    @media (min-width: 64rem) {
+      body {
+        padding: 2.25rem 3rem;
+      }
+
+      .poster-masthead {
+        padding: 1.125rem 0;
+      }
+
+      .masthead-mark {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      .masthead-wordmark {
+        font-size: 2.25rem;
+        letter-spacing: 0.08em;
+      }
+
+      .masthead-subline {
+        display: inline-block;
+        margin-left: 1rem;
+        padding-left: 1rem;
+        border-left: 1.5px solid var(--color-ink);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-ink-muted);
+      }
+
+      .poster-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+      }
+
+      .poster-lead {
+        padding: 2.25rem 2rem 2.25rem 0;
+        border-right: 1.5px solid var(--color-ink);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .lead-copy {
+        font-size: 1.0625rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .poster-pricing {
+        margin: 1.75rem 1.75rem;
+        padding: 1.75rem;
+        border-radius: 0 2.25rem 0 0;
+        align-self: start;
+      }
+
+      .poster-logistics {
+        padding: 2.25rem 0 2.25rem 2rem;
+        border-left: 1.5px solid var(--color-ink);
+      }
+
+      .poster-colophon {
+        padding: 1rem 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści głównej</a>
+
+  <div class="poster-frame">
+    <div class="poster-inner">
+      <header class="poster-masthead">
+        <div class="masthead-brand">
+          <svg class="masthead-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="14" cy="14" r="11.5" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            <path d="M14 2.5v23M2.5 14h23M5.9 5.9l16.2 16.2M22.1 5.9L5.9 22.1" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+          <span class="masthead-wordmark">Szprycha</span>
+          <span class="masthead-subline">Gdynia · Pon–Pt 9:00–17:00</span>
+        </div>
+
+        <nav class="poster-nav" aria-label="Nawigacja główna">
+          <a class="poster-nav-link" href="#cennik">Cennik</a>
+          <a class="poster-nav-link" href="#kontakt">Kontakt</a>
+        </nav>
+      </header>
+
+      <main id="main-content" class="poster-columns">
+        <section class="poster-lead" aria-labelledby="lead-heading">
+          <div>
+            <span class="kicker">Gdynia · Pon–Pt 9:00–17:00</span>
+            <h1 id="lead-heading">Serwis rowerów miejskich i cargo</h1>
+            <p class="lead-copy">
+              Warsztat prowadzi <strong>właścicielka</strong>. Przegląd trwa <strong>2 dni robocze</strong>. Rower oddasz przy ul. Przykładowej 7 w Gdyni (adres przykładowy).
+            </p>
+          </div>
+
+          <a class="poster-cta" href="#kontakt">
+            <span>Umów przegląd</span>
+            <span class="cta-glyph" aria-hidden="true">→</span>
+          </a>
+        </section>
+
+        <section id="cennik" class="poster-pricing" aria-labelledby="tariff-heading">
+          <div class="pricing-head">
+            <h2 id="tariff-heading" class="section-heading">Cennik</h2>
+            <span class="pricing-note">Przegląd: 2 dni robocze</span>
+          </div>
+
+          <table class="poster-tariff">
+            <caption class="visually-hidden">Cennik przeglądów i napraw w serwisie Szprycha</caption>
+            <thead class="visually-hidden">
+              <tr>
+                <th scope="col">Usługa</th>
+                <th scope="col">Cena</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  Przegląd podstawowy
+                  <span class="tariff-subnote">Czas przeglądu: 2 dni robocze</span>
+                </th>
+                <td class="tariff-amount">149 zł</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Przegląd pełny
+                  <span class="tariff-subnote">Czas przeglądu: 2 dni robocze</span>
+                </th>
+                <td class="tariff-amount">279 zł</td>
+              </tr>
+              <tr>
+                <th scope="row">Centrowanie koła</th>
+                <td class="tariff-amount">60 zł</td>
+              </tr>
+              <tr>
+                <th scope="row">Wymiana dętki</th>
+                <td class="tariff-amount">35 zł</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <div class="poster-logistics">
+          <section class="handoff-block" aria-labelledby="handoff-title">
+            <span class="kicker">Przyjęcie do warsztatu</span>
+            <h2 id="handoff-title" class="section-heading">Jak oddać rower</h2>
+
+            <ol class="roman-list">
+              <li class="roman-item">
+                <span class="roman-numeral">I.</span>
+                <div class="roman-text">
+                  <strong>Zadzwoń lub napisz wiadomość</strong>
+                  <span>Umów przegląd pod numerem 500 000 000 lub adresem serwis@szprycha.example.</span>
+                </div>
+              </li>
+              <li class="roman-item">
+                <span class="roman-numeral">II.</span>
+                <div class="roman-text">
+                  <strong>Przynieś rower w godzinach pracy</strong>
+                  <span>ul. Przykładowa 7, Gdynia (adres przykładowy), od poniedziałku do piątku 9:00–17:00.</span>
+                </div>
+              </li>
+              <li class="roman-item">
+                <span class="roman-numeral">III.</span>
+                <div class="roman-text">
+                  <strong>Odbiór po naprawie</strong>
+                  <span>Naprawiamy rowery miejskie i cargo. Czas trwania przeglądu to 2 dni robocze.</span>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section id="kontakt" class="contact-block" aria-labelledby="contact-title">
+            <span class="kicker">Dane przykładowe</span>
+            <h2 id="contact-title" class="section-heading">Umów przegląd</h2>
+
+            <div class="address-summary">
+              <p><strong>ul. Przykładowa 7, Gdynia</strong> (adres przykładowy)</p>
+              <p>Czynne: poniedziałek–piątek, 9:00–17:00</p>
+            </div>
+
+            <div class="poster-contacts">
+              <a class="poster-contact-link" href="tel:500000000">
+                <span class="contact-caption">Telefon (przykładowy)</span>
+                <span class="contact-value">500 000 000</span>
+              </a>
+              <a class="poster-contact-link" href="mailto:serwis@szprycha.example">
+                <span class="contact-caption">E-mail (przykładowy)</span>
+                <span class="contact-value">serwis@szprycha.example</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="poster-colophon">
+        <p>
+          <strong>Projekt demonstracyjny:</strong> serwis rowerowy „Szprycha” w Gdyni jest fikcyjny, a prezentowany adres (ul. Przykładowa 7) oraz dane kontaktowe (500 000 000, serwis@szprycha.example) mają charakter wyłącznie przykładowy.
+        </p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
