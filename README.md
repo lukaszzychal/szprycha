@@ -4,7 +4,7 @@ One-page website of a fictional bike workshop in Gdynia, Poland. **Demo project*
 
 Built with Astro and strict TypeScript, fully static. The only JavaScript in the browser runs the sample booking form with a calendar (`#rezerwacja`). The form sends and stores nothing. Without JavaScript, that section shows the phone number and e-mail instead.
 
-The design was chosen from three variants, each also in an edited version: open `docs/variants/index.html` to compare them. The project was made by AI agents in [Software Studio](https://github.com/lukaszzychal/agent-ai-software), with decisions by the author.
+The design was chosen from three variants, each also in an edited version: open `docs/variants/index.html` to compare them. The project was made by AI agents in the author's own orchestrator, Software Studio, and the author made the decisions.
 
 ## Run
 
@@ -39,3 +39,7 @@ Any static file host can serve `dist/`. This repository does not deploy anything
 The page loads nothing from other servers and its content security policy allows only its own script and styles. CI checks dependencies and secrets. `overrides` in `package.json` replaces outdated parsers used by `svgo` (a dependency of Astro); remove it when `npm audit` is clean without it.
 
 Astro stays at 7.3 until the project moves to Node.js 22.23, which newer versions require. Two moderate advisories remain (GHSA-mh32-jxcr-mh9f, GHSA-r3h5-4585-7x3w). They concern dynamic tag names and the `@astrojs/node` server; this static page uses neither.
+
+## License
+
+[MIT](LICENSE)
