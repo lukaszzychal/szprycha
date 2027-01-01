@@ -1,0 +1,52 @@
+---
+import Logistics from '../components/Logistics.astro';
+import Masthead from '../components/Masthead.astro';
+import PriceList from '../components/PriceList.astro';
+import { demoNotice, inspectionTurnaround, meta } from '../content/site';
+import '../styles/poster.css';
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Przejdź do treści głównej</a>
+
+    <div class="poster-frame">
+      <div class="poster-inner">
+        <Masthead />
+
+        <main id="main-content" class="poster-columns">
+          <section class="poster-lead" aria-labelledby="lead-heading">
+            <div>
+              <span class="kicker">Warsztat rowerowy</span>
+              <h1 id="lead-heading">Naprawa rowerów miejskich i cargo</h1>
+              <p class="lead-copy">
+                Rowery miejskie i cargo naprawia osobiście właścicielka warsztatu. Przegląd trwa {
+                  inspectionTurnaround
+                }.
+              </p>
+            </div>
+
+            <a class="poster-cta" href="#kontakt">
+              <span>Umów przegląd</span>
+              <span class="cta-glyph" aria-hidden="true">→</span>
+            </a>
+          </section>
+
+          <PriceList />
+          <Logistics />
+        </main>
+
+        <footer class="poster-colophon">
+          <p><strong>{demoNotice.label}</strong> {demoNotice.text}</p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

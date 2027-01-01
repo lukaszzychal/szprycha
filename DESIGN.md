@@ -2,6 +2,8 @@
 
 Dokument definiuje trzy odrębne kierunki graficzne (`a`, `b`, `c`) dla jednostronicowej witryny demonstracyjnej fikcyjnego serwisu rowerowego „Szprycha” w Gdyni. Wszystkie warianty projektowane są od ekranu telefonu (**390 × 844 px**, z pełną obsługą od **360 px**) oraz z osobnymi decyzjami kompozycyjnymi dla ekranu biurkowego (**1440 px**). Każde ustawienie domyślne przeglądarki zastąpione jest świadomą decyzją projektową.
 
+**Wdrażany wzorzec:** `docs/variants/b-refined/index.html` (wariant B po korekcie). Przy różnicach z opisem wariantu B w §4 wygrywa `b-refined`.
+
 ---
 
 ## 1. Niezmienne fakty produktu (SSOT treści)
