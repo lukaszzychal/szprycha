@@ -178,3 +178,14 @@ describe('opening hours', () => {
     expect(html).toMatch(/\.nowrap\s*\{[^}]*white-space:\s*nowrap/);
   });
 });
+
+describe('content security policy', () => {
+  it('blocks everything except the scripts and styles of the page', () => {
+    const policy = page
+      .querySelector('meta[http-equiv="content-security-policy"]')
+      ?.getAttribute('content');
+    expect(policy).toContain("default-src 'none'");
+    expect(policy).toContain("form-action 'none'");
+    expect(policy).not.toContain('unsafe');
+  });
+});

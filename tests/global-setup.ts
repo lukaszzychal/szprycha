@@ -18,13 +18,20 @@ export default function setup(project: TestProject): () => void {
   const distDir = mkdtempSync(join(tmpdir(), 'szprycha-test-'));
   const astroCli = join(root, 'node_modules', 'astro', 'bin', 'astro.mjs');
 
-  execFileSync(process.execPath, [astroCli, 'build', '--outDir', distDir], {
-    cwd: root,
-    stdio: 'pipe',
-    env: { ...process.env, NODE_ENV: 'production', ASTRO_TELEMETRY_DISABLED: '1' },
-  });
+  const cleanUp = () => rmSync(distDir, { recursive: true, force: true });
+
+  try {
+    execFileSync(process.execPath, [astroCli, 'build', '--outDir', distDir], {
+      cwd: root,
+      stdio: 'pipe',
+      env: { ...process.env, NODE_ENV: 'production', ASTRO_TELEMETRY_DISABLED: '1' },
+    });
+  } catch (error) {
+    cleanUp();
+    throw error;
+  }
 
   project.provide('distDir', distDir);
 
-  return () => rmSync(distDir, { recursive: true, force: true });
+  return cleanUp;
 }

@@ -1,37 +1,41 @@
 # Szprycha
 
-Jednostronicowa strona fikcyjnego serwisu rowerowego „Szprycha” w Gdyni. **Projekt demonstracyjny**: adres i dane kontaktowe są przykładowe.
+One-page website of a fictional bike workshop in Gdynia, Poland. **Demo project**: the address and contact details are made up. The site is in Polish.
 
-Astro i TypeScript (strict), strona w pełni statyczna. Jedyny JavaScript w przeglądarce obsługuje przykładową rezerwację w sekcji `#rezerwacja`: niczego nie wysyła ani nie zapisuje. Bez JavaScriptu sekcja pokazuje telefon i e-mail.
+Built with Astro and strict TypeScript, fully static. The only JavaScript in the browser runs the sample booking form with a calendar (`#rezerwacja`). The form sends and stores nothing. Without JavaScript, that section shows the phone number and e-mail instead.
 
-## Wymagania
+The design was chosen from three variants, each also in an edited version: open `docs/variants/index.html` to compare them. The project was made by AI agents in [Software Studio](https://github.com/lukaszzychal/agent-ai-software), with decisions by the author.
 
-Node.js 22.12 lub nowszy (zalecany 22.19 lub nowszy: jedna z zależności Astro, `undici`, deklaruje taki próg i npm ostrzega na starszych wersjach).
+## Run
 
-## Uruchomienie
+Needs Node.js 22.12 or newer (22.19 or newer avoids an npm warning from `undici`, a dependency of Astro).
 
 ```sh
 npm ci --ignore-scripts
 npm run dev
 ```
 
-## Skrypty
-
-| Skrypt | Działanie |
+| Script | What it does |
 | --- | --- |
-| `npm run dev` | serwer deweloperski |
-| `npm run lint` | ESLint, w tym reguły dostępności dla `.astro` |
+| `npm run dev` | development server |
+| `npm run lint` | ESLint, including accessibility rules for `.astro` files |
 | `npm run typecheck` | `astro check` |
-| `npm test` | Vitest; sam buduje stronę do katalogu tymczasowego, sprawdza wynikowy HTML, reguły kalendarza i formularz (w jsdom) |
-| `npm run build` | statyczna strona w `dist/` |
-| `npm run preview` | podgląd zbudowanej strony |
+| `npm test` | Vitest: builds the site to a temporary folder, then checks the HTML, the calendar rules and the form (jsdom) |
+| `npm run build` | static site in `dist/` |
+| `npm run preview` | preview of the built site |
 
-Skrypty `dev`, `build`, `preview` i `typecheck` wyłączają telemetrię Astro składnią powłoki POSIX (macOS, Linux; w Windows przez WSL lub Git Bash ustawiony jako `script-shell`).
+The scripts turn off Astro telemetry with POSIX shell syntax (macOS, Linux, or WSL / Git Bash on Windows).
 
-## Treść
+## Content
 
-Ceny, godziny, kontakt, adres, kroki oddania roweru i przykładowe zajęte godziny są w `src/content/site.ts`.
+Prices, opening hours, contact details, hand-over steps and the sample busy hours are in `src/content/site.ts`.
 
 ## Hosting
 
-Zawartość `dist/` można umieścić na dowolnym hostingu plików statycznych. Repozytorium niczego nie wdraża.
+Any static file host can serve `dist/`. This repository does not deploy anything.
+
+## Security
+
+The page loads nothing from other servers and its content security policy allows only its own script and styles. CI checks dependencies and secrets. `overrides` in `package.json` replaces outdated parsers used by `svgo` (a dependency of Astro); remove it when `npm audit` is clean without it.
+
+Astro stays at 7.3 until the project moves to Node.js 22.23, which newer versions require. Two moderate advisories remain (GHSA-mh32-jxcr-mh9f, GHSA-r3h5-4585-7x3w). They concern dynamic tag names and the `@astrojs/node` server; this static page uses neither.

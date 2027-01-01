@@ -3,7 +3,7 @@
 Decyzje przekazywane każdej roli. Możesz je edytować.
 
 ## Trzy kierunki graficzne (a, b, c) i DESIGN.md
-- Wybrano czysty statyczny HTML i CSS bez JavaScriptu i bez zasobów zewnętrznych ([0001-stack.md](file:///Users/lukaszzychal/Projects/agent-ai-software/data/worktrees/d48817e6e87e/task-design-variants/docs/adr/0001-stack.md)); migracja do Astro jest przewidziana dopiero przy rozbudowie serwisu o wiele
+- Wybrano czysty statyczny HTML i CSS bez JavaScriptu i bez zasobów zewnętrznych ([0001-stack.md](docs/adr/0001-stack.md)); migracja do Astro jest przewidziana dopiero przy rozbudowie serwisu o wiele
 - Ustalono wspólne kotwice w języku produktu (`#cennik`, `#kontakt`) oraz wspólny skip-link do `#main-content`, przy angielskich nazwach klas, tokenów CSS i komentarzy w kodzie.
 - Każdy element interaktywny (`<a>` w nawigacji, skip-link, główne CTA „Umów przegląd”, linki `tel:500000000` i `mailto:serwis@szprycha.example`) ma wymuszone wymiary dotykowe minimum `44 × 44 px` (`min-height: 44px`–`52px`).
 - Kolejność sekcji w drzewie DOM (`Zakres i CTA` → `Cennik` → `Jak oddać rower` → `Kontakt`) odpowiada porządkowi czytania i nawigacji klawiaturą zarówno w układzie jednokolumnowym (`360–390 px`), jak i w układach wielokolumnowych (`1440 px`).
@@ -12,7 +12,7 @@ Decyzje przekazywane każdej roli. Możesz je edytować.
 ## Wersje po korekcie anty-slop i strona porównawcza
 - Zachowano w wersjach `a-refined`, `b-refined` i `c-refined` wspólny kontrakt nawigacji i dostępności z oryginałów (`#main-content`, `#cennik`, `#kontakt`, `tel:500000000`, `mailto:serwis@szprycha.example`, cele dotykowe `>= 44 × 44 px` oraz kolejność DOM: zakres i CTA → cennik → jak oddać rower → ko
 - Dodano we wszystkich trzech wariantach po korekcie pośrednie progi RWD dla tabletów (`44rem`–`48rem`), eliminując rozciąganie przycisków CTA i kart kontaktu na pełną szerokość ekranu między telefonem a desktopem.
-- Na stronie porównawczej [docs/variants/index.html](file:///Users/lukaszzychal/Projects/agent-ai-software/data/worktrees/d48817e6e87e/task-design-refine/docs/variants/index.html) zachowano pełną dostępność klawiaturową osadzonych `<iframe>` (unikalny `title`, brak `tabindex="-1"` łamiącego regułę `fr
+- Na stronie porównawczej [docs/variants/index.html](docs/variants/index.html) zachowano pełną dostępność klawiaturową osadzonych `<iframe>` (unikalny `title`, brak `tabindex="-1"` łamiącego regułę `fr
 
 ## Bramki
 - Bramka 1: kierunek graficzny (2027-01-01, zlecenie d48817e6e87e)

@@ -203,7 +203,7 @@ Kartonowa zawieszka warsztatowa (Manila shipping tag) zakładana na kierownicę 
 ### Rezerwacja (`#rezerwacja`)
 - Ostatnia sekcja `<main>`, na pełną szerokość afiszu; od `48rem` w dwóch kolumnach (usługa i dzień, potem godzina i dane). Ta sama paleta, kroje, linie drukarskie i narożnik *streamline* w podsumowaniu.
 - Pola: usługa z cennika (z ceną), dzień, godzina, imię, telefon i e-mail (wystarczy jedno), opcjonalny opis do 500 znaków.
-- Kalendarz miesiąca: poniedziałek pierwszy, weekendy i minione dni niedostępne, najwyżej 2 miesiące naprzód. Godziny co pełną godzinę od 9:00 do 16:00; zajęte są stałe i przykładowe (według dnia tygodnia), dzisiejsze minione są niedostępne.
+- Kalendarz miesiąca: poniedziałek pierwszy, weekendy i minione dni niedostępne, bieżący miesiąc i dwa następne, bez świąt. Godziny co pełną godzinę od 9:00 do 16:00; zajęte są stałe i przykładowe (według dnia tygodnia), dzisiejsze minione są niedostępne.
 - Dzień i godzina to natywne pola radio (strzałki i spacja), nazwy dni czytane w całości. Stan niedostępny pokazują przekreślenie, przerywana ramka lub napis, nie sam kolor. Cele co najmniej `44 × 44 px` od 320 px; przy `max-width: 22.5em` kalendarz sięga w margines strony.
 - Błędy stoją przy polach, fokus przechodzi do pierwszego błędnego pola. Po wysłaniu: podsumowanie i napis „To wersja demonstracyjna: nic nie zostało wysłane ani zapisane.”
 - Niczego nie wysyła ani nie zapisuje (bez sieci, cookies i `localStorage`). Bez JavaScriptu sekcja pokazuje tylko telefon i e-mail.
