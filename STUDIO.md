@@ -23,3 +23,11 @@ Decyzje przekazywane każdej roli. Możesz je edytować.
 - Nowy próg `max-width: 18em` obsługuje powiększony tekst na wąskim ekranie.
 - Fakty o produkcie zmienia się w `src/content/site.ts`. Odmieniony adres w kroku II jest tam zapisany osobno i trzeba go poprawiać razem z adresem.
 - QA powinno zacząć od nagłówka przy 320, 360 i 390 px oraz powiększenia tekstu do 200%.
+
+## Poprawki po Twoich uwagach, runda 1
+- Nagłówek nie ma menu. Kotwice to `#cennik`, `#kontakt` i `#rezerwacja`.
+- Godziny w formularzu są co pełną godzinę od 9:00 do 16:00, więc ostatni termin kończy się z zamknięciem warsztatu.
+- Zajęte godziny są stałe dla każdego dnia tygodnia. Dzisiejsze godziny, które już minęły, są niedostępne.
+- Telefon i e-mail to dwa osobne pola i wystarczy wypełnić jedno.
+- Adres jest tylko w `contact`, więc uwaga z pamięci projektu o osobnej, odmienionej formie w kroku II jest nieaktualna.
+- Statycznych wariantów w `docs/variants/` nie zmieniałem, mają więc dawny adres i menu.
