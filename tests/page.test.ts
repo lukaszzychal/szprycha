@@ -29,10 +29,29 @@ describe('document', () => {
     );
   });
 
-  it('ships no JavaScript', () => {
-    expect(page.querySelectorAll('script')).toHaveLength(0);
-    const files = readdirSync(distDir, { recursive: true, encoding: 'utf8' });
-    expect(files.filter((file) => /\.[cm]?js$/.test(file))).toEqual([]);
+  it('ships only the booking script, with no way to send or store data', () => {
+    expect(page.querySelectorAll('script')).toHaveLength(1);
+    const files = readdirSync(distDir, { recursive: true, encoding: 'utf8' })
+      .filter((file) => /\.[cm]?js$/.test(file))
+      .map((file) => readFileSync(join(distDir, file), 'utf8'));
+    const code = [page.querySelector('script')?.textContent ?? '', ...files].join('\n');
+    expect(code).toContain('rezerwacja');
+    expect(code).not.toMatch(
+      /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|\.cookie/,
+    );
+  });
+
+  it('has a header without navigation and keeps the section anchors', () => {
+    expect(page.querySelectorAll('header nav, header a')).toHaveLength(0);
+    for (const id of ['cennik', 'kontakt', 'rezerwacja']) {
+      expect(page.querySelector(`main #${id}`)).not.toBeNull();
+    }
+  });
+
+  it('never breaks the turnaround time after the digit', () => {
+    const content = page.querySelector('body')?.textContent ?? '';
+    expect(content).toContain('2\u00a0dni robocze');
+    expect(content).not.toMatch(/2 dni/);
   });
 
   it('loads no external resources', () => {
@@ -53,6 +72,7 @@ describe('document', () => {
       'Cennik',
       'Jak oddać rower',
       'Kontakt i umówienie przeglądu',
+      'Rezerwacja terminu',
     ]);
   });
 });
@@ -62,6 +82,7 @@ describe('price list', () => {
     page.querySelectorAll('#cennik tbody tr').map((row) => ({
       name: text(row.querySelector('th .tariff-row-lead')),
       price: text(row.querySelector('td')),
+      // text() normalises the non-breaking space to a regular one.
       hasTurnaround: text(row).includes('2 dni robocze'),
     }));
 
@@ -83,17 +104,40 @@ describe('contact', () => {
     expect(text(email)).toContain('serwis@szprycha.example');
   });
 
-  it('shows the sample address', () => {
-    expect(text(page.querySelector('#kontakt .address-summary'))).toContain(
-      'ul. Przykładowa 7, Gdynia',
+  it('shows the invented address everywhere and says it is a sample', () => {
+    const address = 'ul. Zmyślonej Szprychy 7, 81-000 Gdynia';
+    expect(text(page.querySelector('#kontakt .address-summary'))).toContain(address);
+    expect(text(page.querySelector('footer'))).toContain(address);
+    expect(text(page.querySelector('.roman-item:nth-child(2)'))).toContain(
+      'ul. Zmyślonej Szprychy 7',
     );
+    expect(html).not.toContain('Przykładow');
   });
 
-  it('points the main call to action at the contact section', () => {
-    const cta = page.querySelector('.poster-cta');
+  it('points the main call to action at the booking section', () => {
+    const cta = page.querySelector('a.poster-cta');
     expect(text(cta)).toContain('Umów przegląd');
-    expect(cta?.getAttribute('href')).toBe('#kontakt');
-    expect(page.querySelector('#kontakt')).not.toBeNull();
+    expect(cta?.getAttribute('href')).toBe('#rezerwacja');
+  });
+
+  it('offers phone and e-mail in the booking section and hides the form without JavaScript', () => {
+    const fallback = '#rezerwacja [data-booking-fallback]';
+    expect(page.querySelector(`${fallback} a[href="tel:500000000"]`)).not.toBeNull();
+    expect(
+      page.querySelector(`${fallback} a[href="mailto:serwis@szprycha.example"]`),
+    ).not.toBeNull();
+    expect(page.querySelector('[data-booking-form]')?.hasAttribute('hidden')).toBe(true);
+    expect(page.querySelector('[data-booking-summary]')?.hasAttribute('hidden')).toBe(true);
+  });
+
+  it('takes services and prices for the form from the price list', () => {
+    const choices = page
+      .querySelectorAll('#rezerwacja .service-choice')
+      .map((choice) => text(choice));
+    const tariff = page
+      .querySelectorAll('#cennik tbody tr')
+      .map((row) => `${text(row.querySelector('th .tariff-row-lead'))} ${text(row.querySelector('td'))}`);
+    expect(choices).toEqual(tariff);
   });
 
   it('states that the project is a demonstration', () => {
@@ -110,7 +154,7 @@ describe('opening hours', () => {
     [
       'handoff step II',
       '.roman-item:nth-child(2) .roman-text',
-      'Przynieś rower na ul. Przykładową 7 w Gdyni od poniedziałku do piątku, 9:00–17:00.',
+      'Przynieś rower pod adres ul. Zmyślonej Szprychy 7 w Gdyni od poniedziałku do piątku, 9:00–17:00.',
     ],
     ['contact block', '#kontakt .address-summary p:nth-child(2)', 'Poniedziałek–piątek, 9:00–17:00'],
   ])('shows them in the %s with an unbreakable time range', (_place, selector, expected) => {

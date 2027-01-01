@@ -1,0 +1,200 @@
+---
+// Demo booking form. Without JavaScript only the phone and e-mail links are shown.
+import { contact, hours, services } from '../content/site';
+import { MAX_NAME_LENGTH, MAX_NOTE_LENGTH } from '../lib/booking';
+import { hourlySlots } from '../lib/calendar';
+import { formatPrice, mailtoHref, telHref } from '../lib/format';
+import '../styles/booking.css';
+
+const slots = hourlySlots(hours.opens, hours.closes);
+const weekdays = [
+  ['Pn', 'poniedziałek'],
+  ['Wt', 'wtorek'],
+  ['Śr', 'środa'],
+  ['Cz', 'czwartek'],
+  ['Pt', 'piątek'],
+  ['So', 'sobota'],
+  ['Nd', 'niedziela'],
+];
+---
+
+<section id="rezerwacja" class="booking" aria-labelledby="booking-title">
+  <span class="kicker">Wersja demonstracyjna</span>
+  <h2 id="booking-title" class="section-heading">Rezerwacja terminu</h2>
+
+  <div class="booking-fallback" data-booking-fallback>
+    <p>Formularz rezerwacji wymaga JavaScriptu. Umów przegląd telefonicznie albo e-mailem.</p>
+    <div class="poster-contacts">
+      <a class="poster-contact-link" href={telHref(contact.phone)}>
+        <span class="contact-caption">Telefon</span>
+        <span class="contact-value">{contact.phone}</span>
+      </a>
+      <a class="poster-contact-link" href={mailtoHref(contact.email)}>
+        <span class="contact-caption">E-mail</span>
+        <span class="contact-value">{contact.email}</span>
+      </a>
+    </div>
+  </div>
+
+  {/* method="dialog" outside a dialog never submits, so the data cannot leave the page. */}
+  <form class="booking-form" method="dialog" novalidate hidden data-booking-form>
+    <p class="booking-note">Formularz próbny: niczego nie wysyła ani nie zapisuje.</p>
+
+    <div class="booking-columns">
+      <div class="booking-column">
+        <fieldset data-group="service">
+          <legend>Usługa</legend>
+          {
+            services.map((service) => (
+              <label class="service-choice">
+                <input
+                  type="radio"
+                  name="service"
+                  value={service.name}
+                  required
+                  aria-describedby="booking-service-error"
+                />
+                <span class="service-name">{service.name}</span>
+                <span class="service-price">{formatPrice(service.pricePln)}</span>
+              </label>
+            ))
+          }
+          <p class="field-error" id="booking-service-error" hidden></p>
+        </fieldset>
+
+        <fieldset data-group="day">
+          <legend>Dzień</legend>
+          <div class="calendar-head">
+            <button type="button" class="calendar-nav" aria-label="Poprzedni miesiąc" data-prev>
+              ←
+            </button>
+            <p class="calendar-title" id="booking-month" aria-live="polite" data-month-title></p>
+            <button type="button" class="calendar-nav" aria-label="Następny miesiąc" data-next>
+              →
+            </button>
+          </div>
+          <table class="calendar" aria-labelledby="booking-month">
+            <thead>
+              <tr>
+                {
+                  weekdays.map(([short, long]) => (
+                    <th scope="col">
+                      <span aria-hidden="true">{short}</span>
+                      <span class="visually-hidden">{long}</span>
+                    </th>
+                  ))
+                }
+              </tr>
+            </thead>
+            <tbody data-days></tbody>
+          </table>
+          <p class="field-hint">
+            Weekendy i minione dni są niedostępne. Terminy najwyżej 2 miesiące naprzód.
+          </p>
+          <p class="day-selection" aria-live="polite" data-day-selection>Nie wybrano dnia.</p>
+          <p class="field-error" id="booking-day-error" hidden></p>
+        </fieldset>
+      </div>
+
+      <div class="booking-column">
+        <fieldset data-group="time">
+          <legend>Godzina</legend>
+          <p class="field-hint">Godziny odblokują się po wybraniu dnia. Zajęte godziny są przykładowe.</p>
+          <div class="slots">
+            {
+              slots.map((time) => (
+                <label class="slot">
+                  <input
+                    type="radio"
+                    name="time"
+                    value={time}
+                    required
+                    disabled
+                    aria-describedby="booking-time-error"
+                  />
+                  <span class="slot-face">
+                    {time}
+                    <span class="slot-state" data-slot-state />
+                  </span>
+                </label>
+              ))
+            }
+          </div>
+          <p class="field-error" id="booking-time-error" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="booking-name">Imię</label>
+          <input
+            type="text"
+            id="booking-name"
+            name="name"
+            autocomplete="given-name"
+            maxlength={MAX_NAME_LENGTH}
+            required
+            aria-describedby="booking-name-error"
+          />
+          <p class="field-error" id="booking-name-error" hidden></p>
+        </div>
+
+        <fieldset data-group="contact">
+          <legend>Kontakt</legend>
+          <p class="field-hint" id="booking-contact-hint">Podaj telefon albo e-mail.</p>
+          <div class="field">
+            <label for="booking-phone">Telefon</label>
+            <input
+              type="tel"
+              id="booking-phone"
+              name="phone"
+              autocomplete="tel"
+              maxlength="24"
+              aria-describedby="booking-contact-hint booking-contact-error booking-phone-error"
+            />
+            <p class="field-error" id="booking-phone-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="booking-email">E-mail</label>
+            <input
+              type="email"
+              id="booking-email"
+              name="email"
+              autocomplete="email"
+              maxlength="254"
+              aria-describedby="booking-contact-hint booking-contact-error booking-email-error"
+            />
+            <p class="field-error" id="booking-email-error" hidden></p>
+          </div>
+          <p class="field-error" id="booking-contact-error" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="booking-note">Opis (opcjonalnie)</label>
+          <textarea
+            id="booking-note"
+            name="note"
+            rows="3"
+            maxlength={MAX_NOTE_LENGTH}
+            aria-describedby="booking-note-error"></textarea>
+          <p class="field-error" id="booking-note-error" hidden></p>
+        </div>
+
+        <button type="submit" class="poster-cta booking-submit">Pokaż podsumowanie</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="booking-summary" hidden data-booking-summary>
+    <h3 id="booking-summary-title" tabindex="-1">Podsumowanie terminu</h3>
+    <p class="demo-warning">
+      To wersja demonstracyjna: nic nie zostało wysłane ani zapisane.
+    </p>
+    <dl data-summary></dl>
+    <button type="button" class="booking-edit" data-edit>Zmień dane</button>
+  </div>
+</section>
+
+<script>
+  import { initBooking } from '../scripts/booking';
+
+  initBooking(document);
+</script>
