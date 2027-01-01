@@ -1,6 +1,6 @@
 # ADR 0001: Wybór stosu technologicznego dla strony serwisu „Szprycha”
 
-- **Status**: Zaakceptowany
+- **Status**: Zastąpiony przez [ADR 0002](0002-astro.md)
 - **Data**: 2027-01-01
 
 ## Kontekst

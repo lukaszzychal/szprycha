@@ -1,0 +1,40 @@
+---
+import { inspectionTurnaround, services } from '../content/site';
+import { formatPrice } from '../lib/format';
+---
+
+<div class="poster-pricing-cell">
+  <section id="cennik" class="poster-pricing" aria-labelledby="tariff-heading">
+    <div class="pricing-head">
+      <h2 id="tariff-heading" class="section-heading">Cennik</h2>
+    </div>
+
+    <table class="poster-tariff">
+      <caption class="visually-hidden">Cennik przeglądów i napraw w serwisie Szprycha</caption>
+      <thead class="visually-hidden">
+        <tr>
+          <th scope="col">Usługa</th>
+          <th scope="col">Cena</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          services.map((service) => (
+            <tr>
+              <th scope="row">
+                <span class="tariff-row-lead">
+                  <span>{service.name}</span>
+                  <span class="tariff-leader" aria-hidden="true" />
+                </span>
+                {service.isInspection && (
+                  <span class="tariff-subnote">Czas przeglądu: {inspectionTurnaround}</span>
+                )}
+              </th>
+              <td class="tariff-amount">{formatPrice(service.pricePln)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+</div>
