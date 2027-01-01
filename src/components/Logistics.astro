@@ -1,0 +1,51 @@
+---
+import { contact, handoffSteps, hours } from '../content/site';
+import { mailtoHref, telHref } from '../lib/format';
+---
+
+<div class="poster-logistics">
+  <section class="handoff-block" aria-labelledby="handoff-title">
+    <span class="kicker">Przyjęcie do warsztatu</span>
+    <h2 id="handoff-title" class="section-heading">Jak oddać rower</h2>
+
+    <ol class="roman-list">
+      {
+        handoffSteps.map((step) => (
+          <li class="roman-item">
+            <span class="roman-numeral">{step.numeral}</span>
+            <p class="roman-text">
+              {step.text}
+              {step.timeRange && (
+                <Fragment>
+                  {' '}
+                  <span class="nowrap">{step.timeRange}</span>.
+                </Fragment>
+              )}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="kontakt" class="contact-block" aria-labelledby="contact-title">
+    <span class="kicker">Dane przykładowe</span>
+    <h2 id="contact-title" class="section-heading">Kontakt i umówienie przeglądu</h2>
+
+    <div class="address-summary">
+      <p>{contact.street}, {contact.city}</p>
+      <p>{hours.daysLong}, <span class="nowrap">{hours.timeRange}</span></p>
+    </div>
+
+    <div class="poster-contacts">
+      <a class="poster-contact-link" href={telHref(contact.phone)}>
+        <span class="contact-caption">Telefon</span>
+        <span class="contact-value">{contact.phone}</span>
+      </a>
+      <a class="poster-contact-link" href={mailtoHref(contact.email)}>
+        <span class="contact-caption">E-mail</span>
+        <span class="contact-value">{contact.email}</span>
+      </a>
+    </div>
+  </section>
+</div>
