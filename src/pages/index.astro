@@ -1,4 +1,5 @@
 ---
+import Booking from '../components/Booking.astro';
 import Logistics from '../components/Logistics.astro';
 import Masthead from '../components/Masthead.astro';
 import PriceList from '../components/PriceList.astro';
@@ -33,7 +34,7 @@ import '../styles/poster.css';
               </p>
             </div>
 
-            <a class="poster-cta" href="#kontakt">
+            <a class="poster-cta" href="#rezerwacja">
               <span>Umów przegląd</span>
               <span class="cta-glyph" aria-hidden="true">→</span>
             </a>
@@ -41,6 +42,7 @@ import '../styles/poster.css';
 
           <PriceList />
           <Logistics />
+          <Booking />
         </main>
 
         <footer class="poster-colophon">

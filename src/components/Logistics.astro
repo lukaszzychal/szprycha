@@ -1,5 +1,5 @@
 ---
-import { contact, handoffSteps, hours } from '../content/site';
+import { contact, handoffSteps, hours, postalAddress } from '../content/site';
 import { mailtoHref, telHref } from '../lib/format';
 ---
 
@@ -33,7 +33,7 @@ import { mailtoHref, telHref } from '../lib/format';
     <h2 id="contact-title" class="section-heading">Kontakt i umówienie przeglądu</h2>
 
     <div class="address-summary">
-      <p>{contact.street}, {contact.city}</p>
+      <p>{postalAddress}</p>
       <p>{hours.daysLong}, <span class="nowrap">{hours.timeRange}</span></p>
     </div>
 

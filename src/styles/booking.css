@@ -1,0 +1,390 @@
+/* Demo booking form in the poster style of variant b-refined. Tokens come from poster.css. */
+.booking {
+  grid-column: 1 / -1;
+  padding: 1.25rem 0;
+  border-top: 1.5px solid var(--color-ink);
+  scroll-margin-top: 1rem;
+}
+
+/* Elements below set their own display, which would otherwise override [hidden]. */
+.booking [hidden] {
+  display: none;
+}
+
+.booking-fallback,
+.booking-note,
+.booking-summary {
+  margin-top: 0.75rem;
+}
+
+.booking-fallback .poster-contacts {
+  max-width: 30rem;
+  margin-top: 0.875rem;
+}
+
+.booking-note {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--color-accent);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.booking-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.booking-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.booking fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.booking legend,
+.booking .field > label {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.booking legend {
+  padding-bottom: 0.375rem;
+  border-bottom: 1.5px solid var(--color-ink);
+}
+
+.field-hint {
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.field-error {
+  margin-top: 0.375rem;
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* Services */
+.service-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid rgba(15, 39, 66, 0.18);
+  cursor: pointer;
+}
+
+.service-choice input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-ink);
+}
+
+.service-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.service-price {
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Calendar */
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.calendar-title {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.calendar-nav,
+.booking-edit {
+  min-width: 44px;
+  min-height: 44px;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calendar-nav[aria-disabled='true'] {
+  border-style: dashed;
+  color: var(--color-rule-soft);
+  cursor: default;
+}
+
+.calendar {
+  width: 100%;
+  margin: 0.5rem 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calendar th {
+  padding: 0.25rem 0;
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.calendar td {
+  padding: 0;
+}
+
+.calendar .day,
+.slot {
+  position: relative;
+  display: block;
+}
+
+/* The native radio covers its face: it takes the click and keeps keyboard behaviour. */
+.calendar .day input,
+.slot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.calendar .day input:disabled,
+.slot input:disabled {
+  cursor: default;
+}
+
+.day-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--color-rule-soft);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.today .day-face {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+input:checked + .day-face,
+input:checked + .slot-face {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+input:disabled + .day-face {
+  border-color: transparent;
+  color: var(--color-ink-muted);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+input:focus-visible + .day-face,
+input:focus-visible + .slot-face {
+  position: relative;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.day-selection {
+  font-weight: 700;
+}
+
+/* Hours */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(5.5rem, 100%), 1fr));
+  gap: 0.5rem;
+}
+
+.slot-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  height: 100%;
+  border: 1.5px solid var(--color-ink);
+  line-height: 1.2;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.slot-state {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+input:disabled + .slot-face {
+  border-style: dashed;
+  border-color: var(--color-rule-soft);
+  color: var(--color-ink-muted);
+  font-weight: 400;
+}
+
+/* Text fields */
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 0;
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [aria-invalid='true'] {
+  border: 3px solid var(--color-accent);
+}
+
+.booking fieldset .field + .field {
+  margin-top: 0.875rem;
+}
+
+.booking fieldset .field > label {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  margin-bottom: 0.25rem;
+}
+
+.booking .booking-submit {
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Summary */
+.booking-summary {
+  padding: 1.125rem;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 0 1.75rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.booking-summary h3 {
+  font-size: 1.25rem;
+}
+
+.demo-warning {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  font-weight: 700;
+}
+
+.booking-summary dl > div {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(15, 39, 66, 0.18);
+}
+
+.booking-summary dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.booking-summary dd {
+  white-space: pre-line;
+}
+
+.booking-edit {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+/* Seven 44px day cells do not fit inside the page padding on the narrowest screens
+   (or with enlarged text), so the calendar reaches into it. */
+@media (max-width: 22.5em) {
+  .calendar {
+    width: calc(100% + 1.5rem);
+    margin-inline: -0.75rem;
+  }
+
+  .booking-summary {
+    padding: 0.75rem;
+  }
+}
+
+/* Enlarged text on a narrow screen: the price moves below the service name. */
+@media (max-width: 18em) {
+  .service-choice {
+    flex-wrap: wrap;
+  }
+
+  .service-name {
+    flex-basis: calc(100% - 2rem);
+  }
+
+  .service-price {
+    margin-left: 1.875rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .booking {
+    padding: 1.5rem 0;
+  }
+
+  .booking-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+/* Background fills disappear in forced colours, so the choice needs an outline. */
+@media (forced-colors: active) {
+  input:checked + .day-face,
+  input:checked + .slot-face {
+    border: 4px solid Highlight;
+  }
+}

@@ -2,7 +2,7 @@
 
 Dokument definiuje trzy odrębne kierunki graficzne (`a`, `b`, `c`) dla jednostronicowej witryny demonstracyjnej fikcyjnego serwisu rowerowego „Szprycha” w Gdyni. Wszystkie warianty projektowane są od ekranu telefonu (**390 × 844 px**, z pełną obsługą od **360 px**) oraz z osobnymi decyzjami kompozycyjnymi dla ekranu biurkowego (**1440 px**). Każde ustawienie domyślne przeglądarki zastąpione jest świadomą decyzją projektową.
 
-**Wdrażany wzorzec:** `docs/variants/b-refined/index.html` (wariant B po korekcie). Przy różnicach z opisem wariantu B w §4 wygrywa `b-refined`.
+**Wdrażany wzorzec:** `docs/variants/b-refined/index.html` (wariant B po korekcie). Przy różnicach z opisem wariantu B w §4 wygrywa `b-refined`. Wdrożona strona różni się od wzorca tym, co opisuje §8; §8 wygrywa z `b-refined`.
 
 ---
 
@@ -19,8 +19,8 @@ Wszystkie trzy warianty prezentują wyłącznie poniższe fakty, bez dopisywania
   - Centrowanie koła: **60 zł**
   - Wymiana dętki: **35 zł**
 - **Godziny otwarcia**: pon–pt 9–17 (poniedziałek–piątek, 9:00–17:00).
-- **Adres i kontakt (dane przykładowe)**: ul. Przykładowa 7, Gdynia; tel. `500 000 000` (`tel:500000000`); e-mail `serwis@szprycha.example` (`mailto:serwis@szprycha.example`).
-- **Główne wezwanie do działania**: przycisk „Umów przegląd” prowadzący do sekcji kontaktu z opisem oddania roweru oraz aktywnymi linkami `tel:` i `mailto:`.
+- **Adres i kontakt (dane przykładowe)**: ul. Zmyślonej Szprychy 7, 81-000 Gdynia (nazwa jawnie wymyślona; w statycznych wariantach w `docs/variants/` został dawny adres); tel. `500 000 000` (`tel:500000000`); e-mail `serwis@szprycha.example` (`mailto:serwis@szprycha.example`).
+- **Główne wezwanie do działania**: przycisk „Umów przegląd”. Na wdrożonej stronie prowadzi do przykładowej rezerwacji `#rezerwacja` (§8); w statycznych wariantach do sekcji kontaktu z linkami `tel:` i `mailto:`.
 - **Oznaczenie demonstracyjne w stopce**: wyraźna informacja, że strona jest projektem demonstracyjnym, serwis „Szprycha” jest fikcyjny, a adres i dane kontaktowe są przykładowe.
 
 ---
@@ -178,7 +178,7 @@ Kartonowa zawieszka warsztatowa (Manila shipping tag) zakładana na kierownicę 
 
 ## 7. Zakazy (wspólne dla wszystkich wariantów i kolejnych ról)
 
-- **Zakaz dopisywania faktów**: nie wolno dodawać zakresu czynności w przeglądach, gwarancji, odbioru roweru od klienta, kalendarza wolnych terminów, lat doświadczenia, imienia właścicielki, liczby naprawionych rowerów ani opinii klientów.
+- **Zakaz dopisywania faktów**: nie wolno dodawać zakresu czynności w przeglądach, gwarancji, odbioru roweru od klienta, kalendarza wolnych terminów (wyjątek: przykładowy kalendarz z §8), lat doświadczenia, imienia właścicielki, liczby naprawionych rowerów ani opinii klientów.
 - **Zakaz rozciągania czasu przeglądu na inne usługi**: informacja „2 dni robocze” dotyczy wyłącznie przeglądu — nie wolno przypisywać jej do centrowania koła ani wymiany dętki.
 - **Zakaz estetyki „AI slop”**:
   - żadnych rozmytych, kolorowych plam w tle (`filter: blur()`, świecących kul, mesh-gradientów),
@@ -186,6 +186,24 @@ Kartonowa zawieszka warsztatowa (Manila shipping tag) zakładana na kierownicę 
   - żadnych rzędów trzech identycznych białych kart z rozlanym cieniem `box-shadow` i okrągłą ikonką na pastelowym kółku,
   - żadnych znaków emoji (`🚲`, `🔧`, `📞`, `✨`) używanych zamiast typografii lub rysunku wektorowego SVG.
 - **Zakaz korporacyjnego i reklamowego żargonu**: żadnych pustych haseł („Pasja do dwóch kółek”, „ kompleksowa obsługa na najwyższym poziomie”, „Twój rower w dobrych rękach”). Dopuszczalny jest wyłącznie konkretny język informacyjny.
-- **Zakaz martwych i pozorowanych elementów UI**: żadnych formularzy bez backendu, niedziałających pól wyboru terminu, przycisków `href="#"` ani hamburger-menu wymagającego JavaScriptu.
+- **Zakaz martwych i pozorowanych elementów UI**: żadnych formularzy udających wysyłkę, niedziałających pól wyboru terminu, przycisków `href="#"` ani hamburger-menu wymagającego JavaScriptu. Jedyny formularz bez backendu to rezerwacja z §8, wyraźnie oznaczona jako demonstracyjna.
 - **Zakaz zasobów zewnętrznych i płatnych**: żadnych zapytań do Google Fonts, zewnętrznych CDN, skryptów analitycznych, zewnętrznych bibliotek ikon ani zdjęć stockowych lub generowanych płatnie.
 - **Zakaz łamania dostępności**: nie wolno usuwać obrysu fokusu (`outline: none` bez widocznego `:focus-visible`), blokować powiększania strony w `meta viewport`, ustawiać rozmiaru pisma w sztywnych `px` ani pomijać obsługi `prefers-reduced-motion: reduce`.
+
+---
+
+## 8. Wdrożona strona: nagłówek i rezerwacja (poprawki autora)
+
+### Nagłówek
+- Bez menu i linków: sygnet, nazwa, miasto i godziny. Kotwice `#cennik`, `#kontakt` i `#rezerwacja` zostają.
+- Poniżej `22.5em` miasto i godziny stoją w dwóch wierszach bez kropki; od `22.5em` w jednym wierszu z kropką.
+- Od `48rem` nazwa jest przy lewej krawędzi, a miasto z godzinami przy prawej.
+- „2 dni” łączy twarda spacja.
+
+### Rezerwacja (`#rezerwacja`)
+- Ostatnia sekcja `<main>`, na pełną szerokość afiszu; od `48rem` w dwóch kolumnach (usługa i dzień, potem godzina i dane). Ta sama paleta, kroje, linie drukarskie i narożnik *streamline* w podsumowaniu.
+- Pola: usługa z cennika (z ceną), dzień, godzina, imię, telefon i e-mail (wystarczy jedno), opcjonalny opis do 500 znaków.
+- Kalendarz miesiąca: poniedziałek pierwszy, weekendy i minione dni niedostępne, najwyżej 2 miesiące naprzód. Godziny co pełną godzinę od 9:00 do 16:00; zajęte są stałe i przykładowe (według dnia tygodnia), dzisiejsze minione są niedostępne.
+- Dzień i godzina to natywne pola radio (strzałki i spacja), nazwy dni czytane w całości. Stan niedostępny pokazują przekreślenie, przerywana ramka lub napis, nie sam kolor. Cele co najmniej `44 × 44 px` od 320 px; przy `max-width: 22.5em` kalendarz sięga w margines strony.
+- Błędy stoją przy polach, fokus przechodzi do pierwszego błędnego pola. Po wysłaniu: podsumowanie i napis „To wersja demonstracyjna: nic nie zostało wysłane ani zapisane.”
+- Niczego nie wysyła ani nie zapisuje (bez sieci, cookies i `localStorage`). Bez JavaScriptu sekcja pokazuje tylko telefon i e-mail.

@@ -2,7 +2,7 @@
 
 Jednostronicowa strona fikcyjnego serwisu rowerowego „Szprycha” w Gdyni. **Projekt demonstracyjny**: adres i dane kontaktowe są przykładowe.
 
-Astro i TypeScript (strict), strona w pełni statyczna, bez JavaScriptu w przeglądarce.
+Astro i TypeScript (strict), strona w pełni statyczna. Jedyny JavaScript w przeglądarce obsługuje przykładową rezerwację w sekcji `#rezerwacja`: niczego nie wysyła ani nie zapisuje. Bez JavaScriptu sekcja pokazuje telefon i e-mail.
 
 ## Wymagania
 
@@ -22,7 +22,7 @@ npm run dev
 | `npm run dev` | serwer deweloperski |
 | `npm run lint` | ESLint, w tym reguły dostępności dla `.astro` |
 | `npm run typecheck` | `astro check` |
-| `npm test` | Vitest; sam buduje stronę do katalogu tymczasowego i sprawdza wynikowy HTML |
+| `npm test` | Vitest; sam buduje stronę do katalogu tymczasowego, sprawdza wynikowy HTML, reguły kalendarza i formularz (w jsdom) |
 | `npm run build` | statyczna strona w `dist/` |
 | `npm run preview` | podgląd zbudowanej strony |
 
@@ -30,7 +30,7 @@ Skrypty `dev`, `build`, `preview` i `typecheck` wyłączają telemetrię Astro s
 
 ## Treść
 
-Ceny, godziny, kontakt i kroki oddania roweru są w `src/content/site.ts`.
+Ceny, godziny, kontakt, adres, kroki oddania roweru i przykładowe zajęte godziny są w `src/content/site.ts`.
 
 ## Hosting
 

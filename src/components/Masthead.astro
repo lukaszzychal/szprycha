@@ -3,28 +3,22 @@ import { contact, hours } from '../content/site';
 ---
 
 <header class="poster-masthead">
-  <div class="masthead-brand">
-    <svg class="masthead-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
-      <circle cx="14" cy="14" r="11.5" stroke="currentColor" stroke-width="2.2"></circle>
-      <circle cx="14" cy="14" r="2.5" fill="currentColor"></circle>
-      <path
-        d="M14 2.5v23M2.5 14h23M5.9 5.9l16.2 16.2M22.1 5.9L5.9 22.1"
-        stroke="currentColor"
-        stroke-width="1.3"></path>
-    </svg>
-    <div class="masthead-title-group">
-      <span class="masthead-wordmark">Szprycha</span>
-      <span class="masthead-hours">
-        {contact.city} ·
-        <span class="hours-group">
-          <span class="nowrap">{hours.daysShort}</span> <span class="nowrap">{hours.timeRange}</span>
-        </span>
+  <svg class="masthead-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
+    <circle cx="14" cy="14" r="11.5" stroke="currentColor" stroke-width="2.2"></circle>
+    <circle cx="14" cy="14" r="2.5" fill="currentColor"></circle>
+    <path
+      d="M14 2.5v23M2.5 14h23M5.9 5.9l16.2 16.2M22.1 5.9L5.9 22.1"
+      stroke="currentColor"
+      stroke-width="1.3"></path>
+  </svg>
+  <div class="masthead-title-group">
+    <span class="masthead-wordmark">Szprycha</span>
+    <span class="masthead-hours">
+      <span class="masthead-city">{contact.city}</span>
+      <span class="masthead-dot">·</span>
+      <span class="hours-group">
+        <span class="nowrap">{hours.daysShort}</span> <span class="nowrap">{hours.timeRange}</span>
       </span>
-    </div>
+    </span>
   </div>
-
-  <nav class="poster-nav" aria-label="Nawigacja główna">
-    <a class="poster-nav-link" href="#cennik">Cennik</a>
-    <a class="poster-nav-link" href="#kontakt">Kontakt</a>
-  </nav>
 </header>

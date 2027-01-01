@@ -1,4 +1,5 @@
 // Single source of the product facts (DESIGN.md §1). All contact data is sample data.
+import type { BusyHours } from '../lib/calendar';
 import { formatTimeRange } from '../lib/format';
 
 export interface Service {
@@ -22,19 +23,38 @@ export const meta = {
 };
 
 export const contact = {
-  street: 'ul. Przykładowa 7',
+  // Invented on purpose. \u00a0 keeps the house number with the street name.
+  street: 'ul. Zmyślonej Szprychy\u00a07',
+  postcode: '81-000',
   city: 'Gdynia',
   phone: '500 000 000',
   email: 'serwis@szprycha.example',
 };
 
+export const postalAddress = `${contact.street}, ${contact.postcode}\u00a0${contact.city}`;
+
+const opens = '9:00';
+const closes = '17:00';
+
 export const hours = {
   daysShort: 'Pon\u2013Pt',
   daysLong: 'Poniedziałek\u2013piątek',
-  timeRange: formatTimeRange('9:00', '17:00'),
+  opens,
+  closes,
+  timeRange: formatTimeRange(opens, closes),
 };
 
-export const inspectionTurnaround = '2 dni robocze';
+/** Sample, fixed busy start times of the demo calendar, per weekday (0 = Monday). */
+export const busyHoursByWeekday: BusyHours = {
+  0: ['10:00', '14:00'],
+  1: ['9:00', '13:00'],
+  2: ['11:00', '15:00'],
+  3: ['12:00', '16:00'],
+  4: ['9:00', '10:00', '15:00'],
+};
+
+// \u00a0 prevents a line break after the digit.
+export const inspectionTurnaround = '2\u00a0dni robocze';
 
 export const services: readonly Service[] = [
   { name: 'Przegląd podstawowy', pricePln: 149, isInspection: true },
@@ -47,8 +67,8 @@ export const handoffSteps: readonly HandoffStep[] = [
   { numeral: 'I.', text: 'Zadzwoń lub napisz wiadomość, aby ustalić dzień oddania roweru.' },
   {
     numeral: 'II.',
-    // Inflected form of contact.street and contact.city; keep them in sync.
-    text: 'Przynieś rower na ul. Przykładową 7 w Gdyni od poniedziałku do piątku,',
+    // "pod adres" keeps the street in the nominative, so it is not spelled out twice.
+    text: `Przynieś rower pod adres ${contact.street} w Gdyni od poniedziałku do piątku,`,
     timeRange: hours.timeRange,
   },
   {
@@ -59,5 +79,5 @@ export const handoffSteps: readonly HandoffStep[] = [
 
 export const demoNotice = {
   label: 'Projekt demonstracyjny:',
-  text: `serwis rowerowy „Szprycha” w Gdyni jest fikcyjny, a prezentowany adres (${contact.street}) oraz dane kontaktowe (${contact.phone}, ${contact.email}) są przykładowe.`,
+  text: `serwis rowerowy „Szprycha” w Gdyni jest fikcyjny, a prezentowany adres (${postalAddress}) oraz dane kontaktowe (${contact.phone}, ${contact.email}) są przykładowe.`,
 };

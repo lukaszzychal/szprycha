@@ -4,7 +4,11 @@ const TIME = /^([01]?\d|2[0-3]):([0-5]\d)$/;
 const PHONE = /^\+?\d[\d ]{7,}\d$/;
 const EMAIL = /^[^\s@,?&]+@[^\s@,?&]+\.[^\s@,?&]+$/;
 
-function toMinutes(time: string): number {
+export function isEmail(value: string): boolean {
+  return EMAIL.test(value);
+}
+
+export function toMinutes(time: string): number {
   const match = TIME.exec(time);
   if (!match) throw new RangeError(`Invalid time: "${time}"`);
   return Number(match[1]) * 60 + Number(match[2]);
@@ -30,6 +34,6 @@ export function telHref(phone: string): string {
 }
 
 export function mailtoHref(email: string): string {
-  if (!EMAIL.test(email)) throw new RangeError(`Invalid e-mail address: "${email}"`);
+  if (!isEmail(email)) throw new RangeError(`Invalid e-mail address: "${email}"`);
   return `mailto:${email}`;
 }
