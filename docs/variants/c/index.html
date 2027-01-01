@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szprycha — serwis rowerów miejskich i cargo w Gdyni (projekt demonstracyjny)</title>
+  <meta name="description" content="Fikcyjny serwis rowerowy Szprycha w Gdyni — projekt demonstracyjny. Naprawa rowerów miejskich i cargo, cennik przeglądów i napraw, kontakt.">
+  <style>
+    /* Variant C: Bicycle Service Manila Tag (cellulose Manila tag #5 & BS 381C 226 Brunswick Green approximations) */
+    :root {
+      --color-desk: #DDD5C4;          /* Raw kraft worktable approx. */
+      --color-paper: #F7F1E3;         /* Manila shipping tag approx. */
+      --color-paper-alt: #EBE2CE;     /* Shaded Manila rubric approx. */
+      --color-ink: #1B221D;           /* Dark printer ink approx. (14.42:1 on paper, 12.61:1 on paper-alt) */
+      --color-ink-muted: #3F4D43;     /* Olive-grey stamp ink approx. (7.90:1 on paper, 6.91:1 on paper-alt) */
+      --color-stamp: #174D38;         /* BS 381C 226 Mid Brunswick Green approx. (8.63:1 on paper & with paper ink) */
+      --color-stamp-hover: #0F3828;
+      --color-stamp-ink: #F7F1E3;
+      --color-brass: #6B5B3E;         /* Patinated brass eyelet & rubric lines approx. (5.84:1 on paper) */
+
+      --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --font-sans: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+      --transition-stamp: 120ms ease-out;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+      scroll-behavior: smooth;
+      background-color: var(--color-desk);
+      color: var(--color-ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      background-color: var(--color-desk);
+      color: var(--color-ink);
+      padding: 0.5rem;
+    }
+
+    ::selection {
+      background-color: var(--color-stamp);
+      color: var(--color-stamp-ink);
+    }
+
+    h1, h2, h3, p, ul, ol, dl, dd {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-mono);
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-stamp);
+      outline-offset: 3px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.625rem 1rem;
+      background-color: var(--color-stamp);
+      color: var(--color-stamp-ink);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--color-ink);
+      transform: translateY(-160%);
+      transition: transform var(--transition-stamp);
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      transform: translateY(0);
+    }
+
+    /* Manila tag sheet with chamfered top corners simulated via clean borders */
+    .tag-sheet {
+      position: relative;
+      max-width: 61.25rem; /* 980px */
+      margin: 0 auto;
+      overflow: hidden;
+      background-color: var(--color-paper);
+      border: 2px solid var(--color-brass);
+      border-radius: 1.125rem 1.125rem 0.25rem 0.25rem;
+    }
+
+    /* Tag header with brass eyelet SVG */
+    .tag-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.375rem 0.75rem;
+      background-color: var(--color-paper-alt);
+      border-bottom: 1.5px solid var(--color-brass);
+      border-radius: 1rem 1rem 0 0;
+    }
+
+    .tag-identity {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .brass-eyelet {
+      flex-shrink: 0;
+      width: 1.625rem;
+      height: 1.625rem;
+    }
+
+    .tag-brand-block {
+      line-height: 1.15;
+    }
+
+    .tag-brand-name {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-ink);
+    }
+
+    .tag-brand-place {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-ink-muted);
+    }
+
+    .tag-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .tag-nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 0.625rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--color-ink);
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-brass);
+      transition: background-color var(--transition-stamp), color var(--transition-stamp), border-color var(--transition-stamp);
+    }
+
+    .tag-nav-link:hover {
+      background-color: var(--color-stamp);
+      color: var(--color-stamp-ink);
+      border-color: var(--color-stamp);
+    }
+
+    /* Two-part ticket body: main tag + perforated stub */
+    .tag-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tag-main {
+      display: grid;
+      align-content: start;
+    }
+
+    .rubric {
+      padding: 0.875rem;
+      border-bottom: 1.5px solid var(--color-brass);
+      scroll-margin-top: 1rem;
+    }
+
+    .tag-main .rubric:last-child {
+      border-bottom: 0;
+    }
+
+    .rubric-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.375rem 0.625rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .rubric-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-ink-muted);
+    }
+
+    .ink-stamp {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.125rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-stamp);
+      border: 1.5px solid var(--color-stamp);
+      background-color: var(--color-paper-alt);
+    }
+
+    .scope-rubric h1 {
+      font-size: clamp(1.3125rem, 1.12rem + 0.95vw, 1.9375rem);
+      line-height: 1.22;
+      font-weight: 700;
+      margin-bottom: 0.625rem;
+      color: var(--color-ink);
+    }
+
+    /* Checked bicycle type boxes with vector silhouettes */
+    .bike-types {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.625rem;
+    }
+
+    .bike-type-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4375rem 0.5rem;
+      background-color: var(--color-paper-alt);
+      border: 1px solid var(--color-brass);
+    }
+
+    .bike-pictogram {
+      flex-shrink: 0;
+      width: 2.125rem;
+      height: 1.375rem;
+      color: var(--color-stamp);
+    }
+
+    .bike-type-name {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-ink);
+    }
+
+    .scope-summary {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--color-ink-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .scope-summary strong {
+      color: var(--color-ink);
+    }
+
+    .stamp-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      min-height: 48px;
+      min-width: 44px;
+      padding: 0.6875rem 1rem;
+      background-color: var(--color-stamp);
+      color: var(--color-stamp-ink);
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--color-ink);
+      transition: background-color var(--transition-stamp), transform var(--transition-stamp);
+    }
+
+    .stamp-cta:hover {
+      background-color: var(--color-stamp-hover);
+    }
+
+    .stamp-cta:active {
+      transform: translateY(1px);
+    }
+
+    /* Rubric 02: Pricing form ledger */
+    .rubric-heading {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.25;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.625rem;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.5px solid var(--color-brass);
+      background-color: var(--color-paper);
+    }
+
+    .ledger-table th,
+    .ledger-table td {
+      padding: 0.625rem 0.6875rem;
+      border-bottom: 1px solid var(--color-brass);
+      vertical-align: middle;
+    }
+
+    .ledger-table thead th {
+      padding-top: 0.4375rem;
+      padding-bottom: 0.4375rem;
+      background-color: var(--color-paper-alt);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-ink-muted);
+      text-align: left;
+    }
+
+    .ledger-table thead th.ledger-price-head {
+      text-align: right;
+      border-left: 1px solid var(--color-brass);
+    }
+
+    .ledger-table tbody tr:last-child th,
+    .ledger-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ledger-table tbody th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--color-ink);
+    }
+
+    .ledger-check {
+      display: inline-block;
+      margin-right: 0.4375rem;
+      color: var(--color-stamp);
+      font-weight: 700;
+    }
+
+    .ledger-duration {
+      display: block;
+      padding-left: 1.5rem;
+      margin-top: 0.125rem;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--color-ink-muted);
+    }
+
+    .ledger-amount {
+      text-align: right;
+      white-space: nowrap;
+      border-left: 1px solid var(--color-brass);
+      background-color: var(--color-paper-alt);
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-ink);
+    }
+
+    /* Tear-off customer stub with perforation and scissor notches */
+    .tag-stub {
+      position: relative;
+      background-color: var(--color-paper-alt);
+      border-top: 2px dashed var(--color-brass);
+      padding: 1.125rem 0.875rem;
+      display: grid;
+      align-content: start;
+      gap: 1.125rem;
+    }
+
+    .tag-stub::before,
+    .tag-stub::after {
+      content: "";
+      position: absolute;
+      top: -0.5625rem;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background-color: var(--color-desk);
+      border: 2px solid var(--color-brass);
+    }
+
+    .tag-stub::before {
+      left: -0.5625rem;
+    }
+
+    .tag-stub::after {
+      right: -0.5625rem;
+    }
+
+    .stub-steps {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.5625rem;
+    }
+
+    .stub-step {
+      display: grid;
+      grid-template-columns: 1.875rem minmax(0, 1fr);
+      gap: 0.5rem;
+      padding: 0.625rem;
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-brass);
+    }
+
+    .stub-step-no {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-stamp);
+    }
+
+    .stub-step-text {
+      font-size: 0.90625rem;
+      color: var(--color-ink);
+    }
+
+    .stub-step-text span {
+      display: block;
+      margin-top: 0.125rem;
+      font-size: 0.84375rem;
+      color: var(--color-ink-muted);
+    }
+
+    .stub-contact {
+      scroll-margin-top: 1rem;
+    }
+
+    .stub-meta-box {
+      padding: 0.6875rem;
+      margin-bottom: 0.75rem;
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-brass);
+      font-family: var(--font-mono);
+      font-size: 0.84375rem;
+      line-height: 1.5;
+    }
+
+    .stub-meta-box p + p {
+      margin-top: 0.25rem;
+    }
+
+    .stub-actions {
+      display: grid;
+      gap: 0.5625rem;
+    }
+
+    .stub-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.625rem;
+      min-height: 50px;
+      min-width: 44px;
+      padding: 0.625rem 0.8125rem;
+      text-decoration: none;
+      background-color: var(--color-paper);
+      border: 1.5px solid var(--color-stamp);
+      transition: background-color var(--transition-stamp), color var(--transition-stamp);
+    }
+
+    .stub-link:hover {
+      background-color: var(--color-stamp);
+      color: var(--color-stamp-ink);
+    }
+
+    .stub-link-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-ink-muted);
+    }
+
+    .stub-link:hover .stub-link-label {
+      color: var(--color-stamp-ink);
+    }
+
+    .stub-link-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.96875rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .stub-link-arrow {
+      font-family: var(--font-mono);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Tag footer */
+    .tag-footer {
+      padding: 0.75rem 0.875rem;
+      background-color: var(--color-paper);
+      border-top: 1.5px solid var(--color-brass);
+      font-size: 0.8125rem;
+      line-height: 1.48;
+      color: var(--color-ink-muted);
+      border-radius: 0 0 0.2rem 0.2rem;
+    }
+
+    .tag-footer strong {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-stamp);
+    }
+
+    /* Desktop decisions (1440px target: centered Manila tag on desk with side tear-off stub 62:38) */
+    @media (min-width: 58rem) {
+      body {
+        padding: 2.5rem 2rem;
+      }
+
+      .tag-header {
+        padding: 0.875rem 1.75rem;
+      }
+
+      .brass-eyelet {
+        width: 2.125rem;
+        height: 2.125rem;
+      }
+
+      .tag-brand-name {
+        font-size: 1.125rem;
+      }
+
+      .tag-body {
+        grid-template-columns: 1.62fr 1fr;
+      }
+
+      .rubric {
+        padding: 1.625rem 1.75rem;
+      }
+
+      .stamp-cta {
+        width: auto;
+        min-width: 15.5rem;
+      }
+
+      .ledger-table th,
+      .ledger-table td {
+        padding: 0.875rem 1rem;
+      }
+
+      .tag-stub {
+        border-top: 0;
+        border-left: 2px dashed var(--color-brass);
+        padding: 1.625rem 1.5rem;
+      }
+
+      .tag-stub::before {
+        top: -0.5625rem;
+        left: -0.5625rem;
+        right: auto;
+      }
+
+      .tag-stub::after {
+        top: auto;
+        bottom: -0.5625rem;
+        left: -0.5625rem;
+        right: auto;
+      }
+
+      .tag-footer {
+        padding: 0.9375rem 1.75rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści głównej</a>
+
+  <div class="tag-sheet">
+    <header class="tag-header">
+      <div class="tag-identity">
+        <svg class="brass-eyelet" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="14" fill="#EBE2CE" stroke="#6B5B3E" stroke-width="2.5"/>
+          <circle cx="16" cy="16" r="9.5" fill="#DDD5C4" stroke="#6B5B3E" stroke-width="2"/>
+          <path d="M16 2v4M16 26v4M2 16h4M26 16h4" stroke="#6B5B3E" stroke-width="1.4"/>
+        </svg>
+        <div class="tag-brand-block">
+          <span class="tag-brand-name">Szprycha</span>
+          <span class="tag-brand-place">Gdynia</span>
+        </div>
+      </div>
+
+      <nav class="tag-nav" aria-label="Nawigacja główna">
+        <a class="tag-nav-link" href="#cennik">Cennik</a>
+        <a class="tag-nav-link" href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="tag-body">
+      <div class="tag-main">
+        <section class="rubric scope-rubric" aria-labelledby="scope-heading">
+          <div class="rubric-bar">
+            <span class="rubric-label">Rubryka 01 · Zakres</span>
+            <span class="ink-stamp">Przegląd: 2 dni robocze</span>
+          </div>
+
+          <h1 id="scope-heading">Serwis rowerów miejskich i cargo w Gdyni</h1>
+
+          <ul class="bike-types" aria-label="Naprawiane typy rowerów">
+            <li class="bike-type-box">
+              <svg class="bike-pictogram" viewBox="0 0 44 28" fill="none" aria-hidden="true" focusable="false">
+                <circle cx="9" cy="20" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="35" cy="20" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M9 20l9-11 4 11H9Zm13 0l8-12m-8 12L17 8m-3 0h6m9-2h4l2 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="bike-type-name">Rowery miejskie</span>
+            </li>
+            <li class="bike-type-box">
+              <svg class="bike-pictogram" viewBox="0 0 44 28" fill="none" aria-hidden="true" focusable="false">
+                <circle cx="8" cy="20" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="37" cy="21.5" r="5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 20h9l-3-11L8 20Zm9 0l5 1.5h15M17 20l5-12h-3m17 4l1 9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                <polygon points="22,13 34,14 33,20 23,20" fill="rgba(23, 77, 56, 0.16)" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span class="bike-type-name">Rowery cargo</span>
+            </li>
+          </ul>
+
+          <p class="scope-summary">
+            Naprawy wykonuje <strong>właścicielka</strong>. Warsztat czynny <strong>pon–pt 9:00–17:00</strong>, ul. Przykładowa 7 w Gdyni (adres przykładowy).
+          </p>
+
+          <a class="stamp-cta" href="#kontakt">
+            <span>Umów przegląd</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </section>
+
+        <section id="cennik" class="rubric" aria-labelledby="ledger-heading">
+          <div class="rubric-bar">
+            <span class="rubric-label">Rubryka 02 · Opłaty</span>
+            <span class="rubric-label">Waluta: PLN</span>
+          </div>
+
+          <h2 id="ledger-heading" class="rubric-heading">Cennik usług</h2>
+
+          <table class="ledger-table">
+            <caption class="visually-hidden">Cennik usług serwisu rowerowego Szprycha</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pozycja kwitu</th>
+                <th scope="col" class="ledger-price-head">Kwota</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <span class="ledger-check" aria-hidden="true">[x]</span>Przegląd podstawowy
+                  <span class="ledger-duration">Czas trwania przeglądu: 2 dni robocze</span>
+                </th>
+                <td class="ledger-amount">149 zł</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="ledger-check" aria-hidden="true">[x]</span>Przegląd pełny
+                  <span class="ledger-duration">Czas trwania przeglądu: 2 dni robocze</span>
+                </th>
+                <td class="ledger-amount">279 zł</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="ledger-check" aria-hidden="true">[x]</span>Centrowanie koła
+                </th>
+                <td class="ledger-amount">60 zł</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="ledger-check" aria-hidden="true">[x]</span>Wymiana dętki
+                </th>
+                <td class="ledger-amount">35 zł</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <div class="tag-stub">
+        <section aria-labelledby="stub-handoff-heading">
+          <div class="rubric-bar">
+            <span class="rubric-label">Odcinek dla klienta</span>
+          </div>
+          <h2 id="stub-handoff-heading" class="rubric-heading">Jak oddać rower</h2>
+
+          <ol class="stub-steps">
+            <li class="stub-step">
+              <span class="stub-step-no">1/3</span>
+              <div class="stub-step-text">
+                <strong>Zadzwoń lub napisz e-mail</strong>
+                <span>Umów przegląd pod nr 500 000 000 lub na serwis@szprycha.example.</span>
+              </div>
+            </li>
+            <li class="stub-step">
+              <span class="stub-step-no">2/3</span>
+              <div class="stub-step-text">
+                <strong>Przyprowadź rower pod adres</strong>
+                <span>ul. Przykładowa 7, Gdynia (adres przykładowy), pon–pt 9:00–17:00.</span>
+              </div>
+            </li>
+            <li class="stub-step">
+              <span class="stub-step-no">3/3</span>
+              <div class="stub-step-text">
+                <strong>Odbierz rower po przeglądzie</strong>
+                <span>Przegląd rowerów miejskich i cargo trwa 2 dni robocze.</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="kontakt" class="stub-contact" aria-labelledby="stub-contact-heading">
+          <div class="rubric-bar">
+            <span class="rubric-label">Rubryka 03 · Kontakt</span>
+            <span class="rubric-label">Dane przykładowe</span>
+          </div>
+          <h2 id="stub-contact-heading" class="rubric-heading">Umów przegląd</h2>
+
+          <div class="stub-meta-box">
+            <p><strong>Adres (przykładowy):</strong> ul. Przykładowa 7, Gdynia</p>
+            <p><strong>Godziny:</strong> pon–pt 9:00–17:00</p>
+          </div>
+
+          <div class="stub-actions">
+            <a class="stub-link" href="tel:500000000">
+              <span>
+                <span class="stub-link-label">Telefon (przykładowy)</span>
+                <span class="stub-link-value">500 000 000</span>
+              </span>
+              <span class="stub-link-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="stub-link" href="mailto:serwis@szprycha.example">
+              <span>
+                <span class="stub-link-label">E-mail (przykładowy)</span>
+                <span class="stub-link-value">serwis@szprycha.example</span>
+              </span>
+              <span class="stub-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="tag-footer">
+      <p>
+        <strong>Projekt demonstracyjny:</strong> strona przedstawia fikcyjny serwis rowerowy „Szprycha” w Gdyni. Adres (ul. Przykładowa 7) oraz dane kontaktowe (500 000 000, serwis@szprycha.example) są przykładowe.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

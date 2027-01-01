@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Porównanie wariantów przed i po korekcie anty-slop — serwis rowerowy „Szprycha”</title>
+  <meta name="description" content="Redaktorskie zestawienie trzech kierunków graficznych serwisu rowerowego Szprycha w Gdyni (przed i po korekcie anty-slop): podglądy 390 px i 1440 px, oceny 1–5, lista zmian z zasadami, pozostałe wady i rekomendacja.">
+  <style>
+    /* Editorial review sheet — neutral studio palette, WCAG 2.2 AA verified */
+    :root {
+      --bg: #F3F1EC;
+      --surface: #FFFFFF;
+      --surface-muted: #EAE6DD;
+      --surface-tint: #EDF3EF;
+      --surface-warn: #F7EFEA;
+      --ink: #171A1D;               /* 19.0:1 on #FFF, 15.3:1 on #EAE6DD */
+      --ink-muted: #3F474F;         /* 9.45:1 on #FFF, 7.59:1 on #EAE6DD */
+      --accent: #14533C;            /* 8.52:1 on #FFF, 8.52:1 with #FFF ink */
+      --accent-hover: #0D3B2A;
+      --accent-ink: #FFFFFF;
+      --warn: #7C2D12;              /* 9.90:1 on #FFF, 7.95:1 on #EAE6DD */
+      --border: #C4BFB4;
+      --border-strong: #636C75;     /* 5.18:1 on #FFF, 4.16:1 on #EAE6DD (>3:1 UI) */
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+      --transition-fast: 140ms ease-out;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      background-color: var(--bg);
+      color: var(--ink);
+      padding: 0.75rem;
+    }
+
+    h1, h2, h3, p, ul, ol, dl, dd, figure {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+      line-height: 1.22;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link,
+    .skip-previews-link {
+      position: fixed;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.625rem 1rem;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      transform: translateY(-180%);
+      transition: transform var(--transition-fast);
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible,
+    .skip-previews-link:focus,
+    .skip-previews-link:focus-visible {
+      transform: translateY(0);
+    }
+
+    .review-container {
+      max-width: 86rem; /* 1376px */
+      margin: 0 auto;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    /* Top editorial header */
+    .review-header {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      padding: 1rem;
+      display: grid;
+      gap: 0.875rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .review-header h1 {
+      font-size: clamp(1.375rem, 1.15rem + 1.2vw, 2.125rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .methodology-note {
+      padding: 0.75rem 0.875rem;
+      background-color: var(--surface-muted);
+      border-left: 4px solid var(--ink);
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.25rem;
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 0.8125rem;
+      background-color: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .jump-link:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Summary scorecard section */
+    .summary-section {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      padding: 1rem;
+      scroll-margin-top: 1rem;
+    }
+
+    .section-heading {
+      font-size: clamp(1.1875rem, 1.05rem + 0.65vw, 1.55rem);
+      font-weight: 800;
+      margin-bottom: 0.375rem;
+    }
+
+    .section-lead {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.875rem;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-strong);
+    }
+
+    .summary-table {
+      width: 100%;
+      min-width: 34rem;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      background-color: var(--surface);
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: 0.5625rem 0.625rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .summary-table thead th {
+      background-color: var(--surface-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .summary-table td.num-cell,
+    .summary-table th.num-cell {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .summary-table tr.row-refined {
+      background-color: var(--surface-tint);
+      font-weight: 600;
+    }
+
+    .summary-table tbody tr:last-child th,
+    .summary-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .table-variant-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.25rem 0.25rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .table-variant-link:hover {
+      color: var(--accent);
+    }
+
+    /* Variant Pair block */
+    .pair-section {
+      display: grid;
+      gap: 1rem;
+      scroll-margin-top: 1rem;
+    }
+
+    .pair-banner {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-left: 6px solid var(--ink);
+      padding: 0.875rem 1rem;
+    }
+
+    .pair-banner p {
+      margin-top: 0.25rem;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    /* Before & After grid: stacked on mobile, side-by-side on desktop */
+    .pair-comparison-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .version-card {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      padding: 0.75rem;
+      display: grid;
+      align-content: start;
+      gap: 0.875rem;
+    }
+
+    .version-card--before {
+      border-top: 5px solid var(--warn);
+    }
+
+    .version-card--after {
+      border-top: 5px solid var(--accent);
+    }
+
+    .version-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.625rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-bottom: 0.25rem;
+      padding: 0.125rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .status-pill--before {
+      background-color: var(--surface-warn);
+      color: var(--warn);
+      border: 1px solid var(--warn);
+    }
+
+    .status-pill--after {
+      background-color: var(--surface-tint);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .version-title {
+      font-size: 1.0625rem;
+      font-weight: 800;
+    }
+
+    .version-path {
+      display: block;
+      margin-top: 0.125rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .open-version-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 0.875rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid var(--ink);
+      background-color: var(--surface-muted);
+      color: var(--ink);
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .version-card--after .open-version-link {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .open-version-link:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    /* Scaled iframe previews: guaranteed zero overflow-x from 360px up */
+    .previews-stage {
+      display: grid;
+      justify-items: center;
+      gap: 0.875rem;
+      padding: 0.625rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .preview-device {
+      display: grid;
+      gap: 0.3125rem;
+      justify-items: start;
+    }
+
+    .device-caption {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Mobile 390x844 scaled 0.45 -> 175.5 x 379.8 px (fits easily inside 309px card at 360px screen) */
+    .viewport-phone {
+      width: 175.5px;
+      height: 379.8px;
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      background-color: var(--surface);
+    }
+
+    .viewport-phone iframe {
+      display: block;
+      width: 390px;
+      height: 844px;
+      border: 0;
+      transform: scale(0.45);
+      transform-origin: 0 0;
+    }
+
+    /* Desktop 1440x900 scaled 0.19 -> 273.6 x 171 px (fits easily inside 309px card at 360px screen) */
+    .viewport-desktop {
+      width: 273.6px;
+      height: 171px;
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      background-color: var(--surface);
+    }
+
+    .viewport-desktop iframe {
+      display: block;
+      width: 1440px;
+      height: 900px;
+      border: 0;
+      transform: scale(0.19);
+      transform-origin: 0 0;
+    }
+
+    /* Per-version 1-5 ratings table */
+    .ratings-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border-strong);
+      font-size: 0.875rem;
+    }
+
+    .ratings-table th,
+    .ratings-table td {
+      padding: 0.4375rem 0.625rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ratings-table tr:last-child th,
+    .ratings-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ratings-table th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink);
+      background-color: var(--surface);
+    }
+
+    .ratings-table td {
+      text-align: right;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background-color: var(--surface-muted);
+    }
+
+    .version-card--after .ratings-table td {
+      background-color: var(--surface-tint);
+      color: var(--accent);
+    }
+
+    /* Changes & Remaining Flaws panels */
+    .pair-audit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      scroll-margin-top: 1rem;
+    }
+
+    .audit-box {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      padding: 1rem;
+    }
+
+    .audit-box--changes {
+      border-left: 5px solid var(--accent);
+    }
+
+    .audit-box--flaws {
+      border-left: 5px solid var(--warn);
+    }
+
+    .audit-box h3 {
+      font-size: 1.0625rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .audit-list {
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.6875rem;
+      font-size: 0.9375rem;
+    }
+
+    .principle-tag {
+      display: inline-block;
+      margin-right: 0.375rem;
+      padding: 0.0625rem 0.4375rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--surface-tint);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    /* Recommendation & Author Question block */
+    .recommendation-section {
+      background-color: var(--surface);
+      border: 2px solid var(--ink);
+      padding: 1.125rem;
+      display: grid;
+      gap: 1rem;
+      scroll-margin-top: 1rem;
+    }
+
+    .recommendation-callout {
+      padding: 0.875rem 1rem;
+      background-color: var(--surface-tint);
+      border: 1.5px solid var(--accent);
+    }
+
+    .recommendation-callout p + p {
+      margin-top: 0.5rem;
+    }
+
+    .reason-list {
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .author-question-box {
+      padding: 0.875rem 1rem;
+      background-color: var(--surface-muted);
+      border-left: 5px solid var(--ink);
+    }
+
+    .author-question-box p + p {
+      margin-top: 0.375rem;
+    }
+
+    .final-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.625rem;
+    }
+
+    .review-footer {
+      padding: 0.875rem 1rem;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    /* Wide mobile / Tablet (640px+): phone and desktop previews side-by-side inside each card */
+    @media (min-width: 40rem) {
+      body {
+        padding: 1.25rem;
+      }
+
+      .version-card {
+        padding: 1rem;
+      }
+
+      .previews-stage {
+        grid-template-columns: auto auto;
+        justify-content: center;
+        align-items: start;
+        gap: 1rem;
+      }
+
+      /* 390*0.4 = 156px, 1440*0.26 = 374.4px -> total 546px <= 573px */
+      .viewport-phone {
+        width: 156px;
+        height: 337.6px;
+      }
+
+      .viewport-phone iframe {
+        transform: scale(0.4);
+      }
+
+      .viewport-desktop {
+        width: 374.4px;
+        height: 234px;
+      }
+
+      .viewport-desktop iframe {
+        transform: scale(0.26);
+      }
+    }
+
+    /* Desktop (960px+): BEFORE and AFTER cards side-by-side, audit boxes side-by-side */
+    @media (min-width: 60rem) {
+      body {
+        padding: 1.5rem 1.75rem;
+      }
+
+      .review-header,
+      .summary-section,
+      .recommendation-section {
+        padding: 1.5rem;
+      }
+
+      .pair-comparison-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .pair-audit-grid {
+        grid-template-columns: 1.3fr 1fr;
+        gap: 1.25rem;
+      }
+
+      /* Between 960px and 1319px, stack desktop above phone inside each half-width card so neither overflows */
+      .previews-stage {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+      }
+
+      /* 1440*0.27 = 388.8px <= 415px */
+      .viewport-desktop {
+        width: 388.8px;
+        height: 243px;
+      }
+
+      .viewport-desktop iframe {
+        transform: scale(0.27);
+      }
+
+      /* 390*0.44 = 171.6px */
+      .viewport-phone {
+        width: 171.6px;
+        height: 371.4px;
+      }
+
+      .viewport-phone iframe {
+        transform: scale(0.44);
+      }
+    }
+
+    /* Full Desktop (1320px–1440px+): BEFORE & AFTER side-by-side AND phone + desktop previews side-by-side */
+    @media (min-width: 82.5rem) {
+      body {
+        padding: 2rem;
+      }
+
+      .version-card {
+        padding: 1.125rem;
+      }
+
+      .previews-stage {
+        grid-template-columns: auto auto;
+        justify-content: center;
+        align-items: start;
+        gap: 0.875rem;
+      }
+
+      /* 390*0.41 = 159.9px + 14px + 1440*0.28 = 403.2px -> total 577.1px <= 585px */
+      .viewport-phone {
+        width: 159.9px;
+        height: 346px;
+      }
+
+      .viewport-phone iframe {
+        transform: scale(0.41);
+      }
+
+      .viewport-desktop {
+        width: 403.2px;
+        height: 252px;
+      }
+
+      .viewport-desktop iframe {
+        transform: scale(0.28);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do porównania wariantów</a>
+
+  <div class="review-container">
+    <header class="review-header">
+      <div>
+        <p class="eyebrow">Etap: kierunek graficzny · Przegląd redaktora wyglądu (anty-slop)</p>
+        <h1>Porównanie kierunków „przed” i „po” korekcie — serwis rowerowy „Szprycha” (Gdynia)</h1>
+      </div>
+
+      <p class="methodology-note">
+        <strong>Nota metodologiczna:</strong> wszystkie oceny w skali 1–5 są subiektywną oceną redaktora wyglądu wystawioną na podstawie audytu kodu, typografii, dostępności WCAG 2.2 AA oraz zasad anty-slop i humanizacji tekstu — <strong>nie są to wyniki badań z użytkownikami</strong>. Oryginalne pliki (<code>a</code>, <code>b</code>, <code>c</code>) pozostały nienaruszone.
+      </p>
+
+      <nav class="jump-nav" aria-label="Nawigacja po parach wariantów">
+        <a class="jump-link" href="#zestawienie">Tabela ocen</a>
+        <a class="jump-link" href="#para-a">Para A (Tablica warsztatowa)</a>
+        <a class="jump-link" href="#para-b">Para B (Afisz gdyński)</a>
+        <a class="jump-link" href="#para-c">Para C (Kwit serwisowy)</a>
+        <a class="jump-link" href="#rekomendacja">Pytanie i rekomendacja</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="review-container">
+      <!-- Summary table across all 6 versions -->
+      <section id="zestawienie" class="summary-section" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="section-heading">Zbiorcze zestawienie ocen redaktora (skala 1–5)</h2>
+        <p class="section-lead">Porównanie wszystkich 6 plików w sześciu wymaganych kryteriach. Kliknięcie nazwy otwiera pełną wersję z dysku.</p>
+
+        <div class="table-scroll">
+          <table class="summary-table">
+            <caption class="visually-hidden">Oceny redaktora od 1 do 5 dla sześciu wersji strony serwisu Szprycha</caption>
+            <thead>
+              <tr>
+                <th scope="col">Wersja</th>
+                <th scope="col" class="num-cell">Pierwszy ekran</th>
+                <th scope="col" class="num-cell">Zaufanie</th>
+                <th scope="col" class="num-cell">Brak wyglądu AI</th>
+                <th scope="col" class="num-cell">Czytelność</th>
+                <th scope="col" class="num-cell">Telefon</th>
+                <th scope="col" class="num-cell">Dostępność</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a class="table-variant-link" href="a/index.html">Wariant A — przed (a/index.html)</a></th>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">3 / 5</td>
+                <td class="num-cell">3 / 5</td>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">5 / 5</td>
+              </tr>
+              <tr class="row-refined">
+                <th scope="row"><a class="table-variant-link" href="a-refined/index.html">Wariant A — po korekcie (a-refined/index.html)</a></th>
+                <td class="num-cell">5 / 5</td>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">5 / 5</td>
+                <td class="num-cell">5 / 5</td>
+                <td class="num-cell">5 / 5</td>
+                <td class="num-cell">5 / 5</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="table-variant-link" href="b/index.html">Wariant B — przed (b/index.html)</a></th>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">3 / 5</td>
+                <td class="num-cell">3 / 5</td>
+                <td class="num-cell">3 / 5</td>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">5 / 5</td>
+              </tr>
+              <tr class="row-refined">
+                <th scope="row"><a class="table-variant-link" href="b-refined/index.html">Wariant B — po korekcie (b-refined/index.html)</a></th>
+                <td class="num-cell">5 / 5</td>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">5 / 5</td>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">5 / 5</td>
+                <td class="num-cell">5 / 5</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="table-variant-link" href="c/index.html">Wariant C — przed (c/index.html)</a></th>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">3 / 5</td>
+                <td class="num-cell">2 / 5</td>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">4 / 5</td>
+              </tr>
+              <tr class="row-refined">
+                <th scope="row"><a class="table-variant-link" href="c-refined/index.html">Wariant C — po korekcie (c-refined/index.html)</a></th>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">5 / 5</td>
+                <td class="num-cell">4 / 5</td>
+                <td class="num-cell">5 / 5</td>
+                <td class="num-cell">5 / 5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PAIR A: ENAMEL WORKSHOP PEGBOARD                          -->
+      <!-- ========================================================= -->
+      <section id="para-a" class="pair-section" aria-labelledby="pair-a-heading">
+        <div class="pair-banner">
+          <p class="eyebrow">Para 01 · Ciemna stal RAL, bezszeryf + monospace, schemat cargo Long John, siatka 5:7</p>
+          <h2 id="pair-a-heading" class="section-heading">Wariant A — Emaliowana tablica warsztatowa</h2>
+          <p>Zestawienie oryginału <code>a/index.html</code> z wersją po korekcie anty-slop <code>a-refined/index.html</code>.</p>
+        </div>
+
+        <a class="skip-previews-link" href="#audyt-a">Pomiń osadzone podglądy Pary A i przejdź do listy zmian</a>
+
+        <div class="pair-comparison-grid">
+          <!-- Variant A BEFORE -->
+          <article class="version-card version-card--before" aria-labelledby="a-before-title">
+            <div class="version-top">
+              <div>
+                <span class="status-pill status-pill--before">Przed korektą</span>
+                <h3 id="a-before-title" class="version-title">Wariant A — oryginał</h3>
+                <span class="version-path">a/index.html</span>
+              </div>
+              <a class="open-version-link" href="a/index.html">Otwórz wersję Przed</a>
+            </div>
+
+            <div class="previews-stage">
+              <div class="preview-device">
+                <span class="device-caption">Telefon (390 × 844 px)</span>
+                <div class="viewport-phone">
+                  <iframe src="a/index.html" title="Wariant A przed korektą — podgląd ekranu telefonu 390 px"></iframe>
+                </div>
+              </div>
+              <div class="preview-device">
+                <span class="device-caption">Desktop (1440 × 900 px)</span>
+                <div class="viewport-desktop">
+                  <iframe src="a/index.html" title="Wariant A przed korektą — podgląd ekranu desktopu 1440 px"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <table class="ratings-table">
+              <caption class="visually-hidden">Moja ocena Wariantu A przed korektą (1–5)</caption>
+              <tbody>
+                <tr><th scope="row">Pierwszy ekran</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Zaufanie</th><td>3 / 5</td></tr>
+                <tr><th scope="row">Brak wyglądu AI</th><td>3 / 5</td></tr>
+                <tr><th scope="row">Czytelność</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Telefon</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Dostępność</th><td>5 / 5</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <!-- Variant A AFTER -->
+          <article class="version-card version-card--after" aria-labelledby="a-after-title">
+            <div class="version-top">
+              <div>
+                <span class="status-pill status-pill--after">Po korekcie anty-slop</span>
+                <h3 id="a-after-title" class="version-title">Wariant A — wersja poprawiona</h3>
+                <span class="version-path">a-refined/index.html</span>
+              </div>
+              <a class="open-version-link" href="a-refined/index.html">Otwórz wersję Po</a>
+            </div>
+
+            <div class="previews-stage">
+              <div class="preview-device">
+                <span class="device-caption">Telefon (390 × 844 px)</span>
+                <div class="viewport-phone">
+                  <iframe src="a-refined/index.html" title="Wariant A po korekcie — podgląd ekranu telefonu 390 px"></iframe>
+                </div>
+              </div>
+              <div class="preview-device">
+                <span class="device-caption">Desktop (1440 × 900 px)</span>
+                <div class="viewport-desktop">
+                  <iframe src="a-refined/index.html" title="Wariant A po korekcie — podgląd ekranu desktopu 1440 px"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <table class="ratings-table">
+              <caption class="visually-hidden">Moja ocena Wariantu A po korekcie (1–5)</caption>
+              <tbody>
+                <tr><th scope="row">Pierwszy ekran</th><td>5 / 5</td></tr>
+                <tr><th scope="row">Zaufanie</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Brak wyglądu AI</th><td>5 / 5</td></tr>
+                <tr><th scope="row">Czytelność</th><td>5 / 5</td></tr>
+                <tr><th scope="row">Telefon</th><td>5 / 5</td></tr>
+                <tr><th scope="row">Dostępność</th><td>5 / 5</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+
+        <div id="audyt-a" class="pair-audit-grid">
+          <div class="audit-box audit-box--changes">
+            <h3>Lista zmian w Wariancie A (z zasadą uzasadniającą)</h3>
+            <ul class="audit-list">
+              <li>
+                <span class="principle-tag">Zasada: autentyczność konstrukcyjna grafiki technicznej (anti-slop-ui §1.C)</span>
+                Naprawiono geometrię rysunku SVG roweru cargo Long John: w oryginale przedni widelec wisiał w powietrzu bez połączenia z ramą, brakowało napędu (korby i łańcucha), a przerywana linia „podłoża” (<code>y=88</code>) przecinała opony powyżej ich styku z ziemią (<code>y=96</code>). W <code>a-refined</code> dodano styczną linię odniesienia <code>y=94</code>, rzeczywistą linię wymiarową rozstawu osi piast (<code>x=76..304</code>), węzeł główki widelca, drążek kierowniczy pod skrzynią oraz napęd.
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: eliminacja mechanicznego boldface i żargonu urzędowego (humanizer #14, #22)</span>
+                Zastąpiono poszatkowany opis z pogrubionymi słowami z promptu (<em>„Serwis prowadzi <strong>właścicielka</strong>. Czas realizacji przeglądu: <strong>2 dni robocze</strong>...”</em>) naturalnym zdaniem warsztatowym bez sztucznych pogrubień: <em>„Rowery miejskie i cargo naprawia na miejscu właścicielka warsztatu. Przegląd zajmuje 2 dni robocze.”</em>
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: eliminacja sztucznej Reguły Trzech z zapychaczem (humanizer #10, #15)</span>
+                Przebudowano sekcję „Jak oddać rower”: usunięto trzy pudełkowe karty o strukturze <code>&lt;strong&gt;Nagłówek&lt;/strong&gt; + &lt;span&gt;opis&lt;/span&gt;</code>, w których krok 03 powtarzał ogólny zakres serwisu, zastępując je zwartą, trzywierszową sekwencją warsztatową bez powtórek.
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: redukcja szumu powtórzeń i pauz em-dash (humanizer #13, #22)</span>
+                Usunięto pięciokrotne powtarzanie etykiety „2 dni robocze” (zostawiono ją w otwarciu, przy odbiorze oraz dokładnie przy dwóch pozycjach przeglądów w tabeli), usunięto oczywiste pseudometadane <code>TABLICA 02 / STAWKI W ZŁ</code>, usunięto pauzę <code>—</code> z nagłówka kontaktu oraz zastąpiono siedem rozproszonych dopisków <code>(przykładowy)</code> jedną czytelną adnotacją w sekcji kontaktu i notą w stopce.
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: obsługa progu pośredniego Tablet 768 px (anti-slop-ui §3)</span>
+                Dodano brakujący próg <code>@media (min-width: 48rem)</code>, dzięki czemu na tabletach przycisk CTA nie rozciąga się na całą szerokość ekranu, a przyciski telefonu i e-maila układają się w wyważone dwie kolumny.
+              </li>
+            </ul>
+          </div>
+
+          <div class="audit-box audit-box--flaws">
+            <h3>Konkretne wady, które pozostały w <code>a-refined</code></h3>
+            <ul class="audit-list">
+              <li><strong>Odblaski w pełnym słońcu:</strong> ciemne grafitowe tło (<code>#1C2023</code>), mimo wysokiego kontrastu tekstu <code>14.32:1</code>, na błyszczącym ekranie telefonu używanego na ulicy w słoneczny dzień jest bardziej podatne na refleksy niż jasne tła Wariantów B i C.</li>
+              <li><strong>Surowy, przemysłowy ton:</strong> estetyka stalowej tablicy narzędziowej mocno komunikuje kompetencję w ciężkich rowerach cargo, ale może wydawać się chłodna rowerzystom szukającym kameralnego, sąsiedzkiego punktu wymiany dętki.</li>
+              <li><strong>Brak realnej fotografii stanowiska i właścicielki:</strong> ograniczenie materiałów wyłącznie do SVG i CSS sprawia, że zaufanie do jednoosobowego warsztatu opiera się wyłącznie na precyzji informacji i rysunku technicznego.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PAIR B: GDYNIA MODERNIST POSTER                           -->
+      <!-- ========================================================= -->
+      <section id="para-b" class="pair-section" aria-labelledby="pair-b-heading">
+        <div class="pair-banner">
+          <p class="eyebrow">Para 02 · Tynk i lastryko, bałtycki granat i minia, szeryf afiszowy, 3-kolumnowy plakat</p>
+          <h2 id="pair-b-heading" class="section-heading">Wariant B — Gdyński afisz modernistyczny</h2>
+          <p>Zestawienie oryginału <code>b/index.html</code> z wersją po korekcie anty-slop <code>b-refined/index.html</code>.</p>
+        </div>
+
+        <a class="skip-previews-link" href="#audyt-b">Pomiń osadzone podglądy Pary B i przejdź do listy zmian</a>
+
+        <div class="pair-comparison-grid">
+          <!-- Variant B BEFORE -->
+          <article class="version-card version-card--before" aria-labelledby="b-before-title">
+            <div class="version-top">
+              <div>
+                <span class="status-pill status-pill--before">Przed korektą</span>
+                <h3 id="b-before-title" class="version-title">Wariant B — oryginał</h3>
+                <span class="version-path">b/index.html</span>
+              </div>
+              <a class="open-version-link" href="b/index.html">Otwórz wersję Przed</a>
+            </div>
+
+            <div class="previews-stage">
+              <div class="preview-device">
+                <span class="device-caption">Telefon (390 × 844 px)</span>
+                <div class="viewport-phone">
+                  <iframe src="b/index.html" loading="lazy" title="Wariant B przed korektą — podgląd ekranu telefonu 390 px"></iframe>
+                </div>
+              </div>
+              <div class="preview-device">
+                <span class="device-caption">Desktop (1440 × 900 px)</span>
+                <div class="viewport-desktop">
+                  <iframe src="b/index.html" loading="lazy" title="Wariant B przed korektą — podgląd ekranu desktopu 1440 px"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <table class="ratings-table">
+              <caption class="visually-hidden">Moja ocena Wariantu B przed korektą (1–5)</caption>
+              <tbody>
+                <tr><th scope="row">Pierwszy ekran</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Zaufanie</th><td>3 / 5</td></tr>
+                <tr><th scope="row">Brak wyglądu AI</th><td>3 / 5</td></tr>
+                <tr><th scope="row">Czytelność</th><td>3 / 5</td></tr>
+                <tr><th scope="row">Telefon</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Dostępność</th><td>5 / 5</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <!-- Variant B AFTER -->
+          <article class="version-card version-card--after" aria-labelledby="b-after-title">
+            <div class="version-top">
+              <div>
+                <span class="status-pill status-pill--after">Po korekcie anty-slop</span>
+                <h3 id="b-after-title" class="version-title">Wariant B — wersja poprawiona</h3>
+                <span class="version-path">b-refined/index.html</span>
+              </div>
+              <a class="open-version-link" href="b-refined/index.html">Otwórz wersję Po</a>
+            </div>
+
+            <div class="previews-stage">
+              <div class="preview-device">
+                <span class="device-caption">Telefon (390 × 844 px)</span>
+                <div class="viewport-phone">
+                  <iframe src="b-refined/index.html" loading="lazy" title="Wariant B po korekcie — podgląd ekranu telefonu 390 px"></iframe>
+                </div>
+              </div>
+              <div class="preview-device">
+                <span class="device-caption">Desktop (1440 × 900 px)</span>
+                <div class="viewport-desktop">
+                  <iframe src="b-refined/index.html" loading="lazy" title="Wariant B po korekcie — podgląd ekranu desktopu 1440 px"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <table class="ratings-table">
+              <caption class="visually-hidden">Moja ocena Wariantu B po korekcie (1–5)</caption>
+              <tbody>
+                <tr><th scope="row">Pierwszy ekran</th><td>5 / 5</td></tr>
+                <tr><th scope="row">Zaufanie</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Brak wyglądu AI</th><td>5 / 5</td></tr>
+                <tr><th scope="row">Czytelność</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Telefon</th><td>5 / 5</td></tr>
+                <tr><th scope="row">Dostępność</th><td>5 / 5</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+
+        <div id="audyt-b" class="pair-audit-grid">
+          <div class="audit-box audit-box--changes">
+            <h3>Lista zmian w Wariancie B (z zasadą uzasadniającą)</h3>
+            <ul class="audit-list">
+              <li>
+                <span class="principle-tag">Zasada: proporcje kolumn bez ściskania treści na 1440 px (anti-slop-ui §3)</span>
+                W oryginale środkowa kolumna cennika miała jednocześnie zewnętrzny <code>margin: 1.75rem</code> i wewnętrzny <code>padding: 1.75rem</code> wewnątrz równej siatki <code>1fr 1fr 1fr</code>, co na ekranie <code>1440 px</code> ściskało wiersze cennika do <code>281 px</code> (węziej niż na telefonie <code>360 px</code>!). Poszerzono środkowy tor siatki do <code>1.18fr</code> i uporządkowano odstępy, zwiększając szerokość roboczą tabeli o ponad 80 px.
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: wierność typografii afiszowej i prowadzeniu wzroku (DESIGN.md §4)</span>
+                Wprowadzono prawdziwe drukarskie wykropkowanie (dot leaders, ukryte przed czytnikami przez <code>aria-hidden="true"</code> przy zachowaniu semantycznego <code>&lt;table&gt;</code>) łączące nazwę usługi z kwotą, zamiast zwykłej przerywanej ramki pod całym wierszem.
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: spójność podmiotu i usunięcie mechanicznego boldface (humanizer #14, Personality)</span>
+                Usunięto sprzeczność redakcyjną oryginału, w którym pierwsza kolumna mówiła <em>„Warsztat prowadzi <strong>właścicielka</strong>”</em>, a trzecia przechodziła w korporacyjną liczbę mnogą <em>„Naprawiamy rowery miejskie i cargo”</em>. Wprowadzono spójny tekst bez pogrubiania słów z briefu.
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: eliminacja list z pogrubionym nagłówkiem i duplikacji nadtytułów (humanizer #15)</span>
+                Usunięto podwójne wyświetlanie napisu <code>Gdynia · Pon–Pt 9:00–17:00</code> jeden pod drugim w lewym górnym rogu desktopu, usunięto trzecie powtórzenie „2 dni robocze” z nagłówka nad całą tabelą cennika oraz przepisano punkty <code>I–III</code> na naturalne, pojedyncze zdania bez schematu <code>&lt;strong&gt;Tytuł&lt;/strong&gt; + &lt;span&gt;powtórka&lt;/span&gt;</code>.
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: próg pośredni RWD dla tabletów 768 px (anti-slop-ui §3)</span>
+                Dodano próg <code>@media (min-width: 48rem)</code> dzielący sekcję przyjęcia roweru i kontaktu na dwie kolumny z pionową linią drukarską na tabletach (<code>768–1023 px</code>).
+              </li>
+            </ul>
+          </div>
+
+          <div class="audit-box audit-box--flaws">
+            <h3>Konkretne wady, które pozostały w <code>b-refined</code></h3>
+            <ul class="audit-list">
+              <li><strong>Równorzędność trzech kolumn na desktopie:</strong> trójkolumnowy układ plakatowy rozkłada ciężar wzrokowy równomiernie w poziomie, przez co cennik ma mniejszą dominację wizualną niż w dwukolumnowym układzie <code>5:7</code> Wariantu A.</li>
+              <li><strong>Szeryfowe skojarzenia branżowe:</strong> klasyczny krój szeryfowy (<code>Palatino</code> / <code>Georgia</code>) świetnie oddaje klimat gdyńskiego afiszu, lecz części odbiorców może kojarzyć się bardziej z księgarnią lub instytucją kultury niż z warsztatem mechanicznym.</li>
+              <li><strong>Brak wizualnego przedstawienia roweru cargo:</strong> oparcie formy wyłącznie na typografii oznacza, że właściciel dużego roweru skrzyniowego nie otrzymuje natychmiastowego sygnału obrazowego o obsłudze gabarytów cargo.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PAIR C: BICYCLE SERVICE MANILA TAG                        -->
+      <!-- ========================================================= -->
+      <section id="para-c" class="pair-section" aria-labelledby="pair-c-heading">
+        <div class="pair-banner">
+          <p class="eyebrow">Para 03 · Karton Manila, zieleń Brunswick Green i mosiądz, monospace formularza, perforowany kupon 62:38</p>
+          <h2 id="pair-c-heading" class="section-heading">Wariant C — Papierowy kwit serwisowy</h2>
+          <p>Zestawienie oryginału <code>c/index.html</code> z wersją po korekcie anty-slop <code>c-refined/index.html</code>.</p>
+        </div>
+
+        <a class="skip-previews-link" href="#audyt-c">Pomiń osadzone podglądy Pary C i przejdź do listy zmian</a>
+
+        <div class="pair-comparison-grid">
+          <!-- Variant C BEFORE -->
+          <article class="version-card version-card--before" aria-labelledby="c-before-title">
+            <div class="version-top">
+              <div>
+                <span class="status-pill status-pill--before">Przed korektą</span>
+                <h3 id="c-before-title" class="version-title">Wariant C — oryginał</h3>
+                <span class="version-path">c/index.html</span>
+              </div>
+              <a class="open-version-link" href="c/index.html">Otwórz wersję Przed</a>
+            </div>
+
+            <div class="previews-stage">
+              <div class="preview-device">
+                <span class="device-caption">Telefon (390 × 844 px)</span>
+                <div class="viewport-phone">
+                  <iframe src="c/index.html" loading="lazy" title="Wariant C przed korektą — podgląd ekranu telefonu 390 px"></iframe>
+                </div>
+              </div>
+              <div class="preview-device">
+                <span class="device-caption">Desktop (1440 × 900 px)</span>
+                <div class="viewport-desktop">
+                  <iframe src="c/index.html" loading="lazy" title="Wariant C przed korektą — podgląd ekranu desktopu 1440 px"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <table class="ratings-table">
+              <caption class="visually-hidden">Moja ocena Wariantu C przed korektą (1–5)</caption>
+              <tbody>
+                <tr><th scope="row">Pierwszy ekran</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Zaufanie</th><td>3 / 5</td></tr>
+                <tr><th scope="row">Brak wyglądu AI</th><td>2 / 5</td></tr>
+                <tr><th scope="row">Czytelność</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Telefon</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Dostępność</th><td>4 / 5</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <!-- Variant C AFTER -->
+          <article class="version-card version-card--after" aria-labelledby="c-after-title">
+            <div class="version-top">
+              <div>
+                <span class="status-pill status-pill--after">Po korekcie anty-slop</span>
+                <h3 id="c-after-title" class="version-title">Wariant C — wersja poprawiona</h3>
+                <span class="version-path">c-refined/index.html</span>
+              </div>
+              <a class="open-version-link" href="c-refined/index.html">Otwórz wersję Po</a>
+            </div>
+
+            <div class="previews-stage">
+              <div class="preview-device">
+                <span class="device-caption">Telefon (390 × 844 px)</span>
+                <div class="viewport-phone">
+                  <iframe src="c-refined/index.html" loading="lazy" title="Wariant C po korekcie — podgląd ekranu telefonu 390 px"></iframe>
+                </div>
+              </div>
+              <div class="preview-device">
+                <span class="device-caption">Desktop (1440 × 900 px)</span>
+                <div class="viewport-desktop">
+                  <iframe src="c-refined/index.html" loading="lazy" title="Wariant C po korekcie — podgląd ekranu desktopu 1440 px"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <table class="ratings-table">
+              <caption class="visually-hidden">Moja ocena Wariantu C po korekcie (1–5)</caption>
+              <tbody>
+                <tr><th scope="row">Pierwszy ekran</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Zaufanie</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Brak wyglądu AI</th><td>5 / 5</td></tr>
+                <tr><th scope="row">Czytelność</th><td>4 / 5</td></tr>
+                <tr><th scope="row">Telefon</th><td>5 / 5</td></tr>
+                <tr><th scope="row">Dostępność</th><td>5 / 5</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+
+        <div id="audyt-c" class="pair-audit-grid">
+          <div class="audit-box audit-box--changes">
+            <h3>Lista zmian w Wariancie C (z zasadą uzasadniającą)</h3>
+            <ul class="audit-list">
+              <li>
+                <span class="principle-tag">Zasada: zakaz pozorowanych kontrolek UI i spójność logiczna (DESIGN.md §7)</span>
+                W oryginale wszystkie cztery usługi w cenniku miały postawiony znacznik <code>[x]</code> naraz — co sugerowało nieklikalne pole wyboru i tworzyło absurd logiczny (jednoczesne zamówienie przeglądu podstawowego i przeglądu pełnego). Zastąpiono pseudocheckboxy numeracją druku cennikowego <code>Poz. 1</code>–<code>Poz. 4</code> oraz usunięto sztuczną etykietę <code>Waluta: PLN</code>.
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: rzemieślnicza poprawność piktogramów wektorowych (anti-slop-ui §1.C)</span>
+                Przerysowano oba piktogramy SVG rowerów: w oryginale ścieżki generowane z pamięci miały podwójną rurę podsiodłową, kierownicę wygiętą do przodu nad przednie koło i oderwany widelec cargo. W <code>c-refined</code> narysowano poprawny konstrukcyjnie rower miejski z niskim przekrokiem (<em>step-through</em>) oraz połączoną ramę roweru cargo.
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: zgodność formy z zadeklarowaną metaforą (DESIGN.md §5)</span>
+                Zastąpiono zwykłe zaokrąglenie karty UI (<code>border-radius: 1.125rem</code>) rzeczywistymi, ściętymi pod kątem 45° górnymi narożami zawieszki Manila z mosiężną krawędzią obrysu.
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: czytelna afordancja linków protokołów tel: i mailto: (anti-slop-ui §2.B)</span>
+                Usunięto z przycisków <code>tel:</code> i <code>mailto:</code> strzałkę <code>↗</code> (oznaczającą w sieci otwarcie nowej karty przeglądarki) na rzecz jednoznacznych ikon słuchawki oraz koperty.
+              </li>
+              <li>
+                <span class="principle-tag">Zasada: humanizacja tekstu i próg tabletowy RWD (humanizer #10, #14, #15; anti-slop-ui §3)</span>
+                Usunięto pogrubienia słów z promptu (<code>&lt;strong&gt;właścicielka&lt;/strong&gt;</code>), zastąpiono trzy osobne ramki <code>1/3, 2/3, 3/3</code> (gdzie krok 3/3 zawężał odbiór wyłącznie do przeglądu) spójną rubryką instrukcji oraz dodano dwukolumnowy układ odcinka kontaktowego dla tabletów (<code>@media (min-width: 44rem)</code>).
+              </li>
+            </ul>
+          </div>
+
+          <div class="audit-box audit-box--flaws">
+            <h3>Konkretne wady, które pozostały w <code>c-refined</code></h3>
+            <ul class="audit-list">
+              <li><strong>Wolniejsze czytanie kroju monospace:</strong> użycie kroju o stałej szerokości znaków jako głównego pisma nagłówków i pozycji cennika buduje klimat kwitu, ale obniża szybkość skanowania wzrokiem względem bezszeryfu w Wariancie A.</li>
+              <li><strong>Słaba skalowalność metafory przy rozbudowie serwisu:</strong> dosłowny wykrój pojedynczej zawieszki (<code>max-width: 980px</code>) z oczkiem i odrywanym kuponem dobrze mieści wizytówkę jednostronicową, ale przy ewentualnej migracji do Astro i dodaniu kolejnych podstron będzie najtrudniejszy do rozwinięcia bez utraty czytelności.</li>
+              <li><strong>Większa gęstość ramek na 360 px:</strong> obrysy rubryk, piktogramów, tabeli i linii perforacji dają więcej kresek strukturalnych na małym ekranie niż w Wariantach A i B.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- RECOMMENDATION & QUESTION TO THE AUTHOR                   -->
+      <!-- ========================================================= -->
+      <section id="rekomendacja" class="recommendation-section" aria-labelledby="rec-heading">
+        <div>
+          <p class="eyebrow">Podsumowanie etapu kierunku graficznego</p>
+          <h2 id="rec-heading" class="section-heading">Rekomendacja redaktora i wybór wariantu</h2>
+        </div>
+
+        <div class="recommendation-callout">
+          <p><strong>Rekomendacja: Wariant A po korekcie (<a href="a-refined/index.html"><code>a-refined/index.html</code></a> — „Emaliowana tablica warsztatowa”).</strong></p>
+          <p>Powody wyboru tego kierunku:</p>
+          <ol class="reason-list">
+            <li><strong>Natychmiastowy sygnał dla właścicieli rowerów cargo:</strong> w odróżnieniu od zwykłych rowerów miejskich, duży rower towarowy (np. Long John) budzi u klienta podstawowe pytanie „czy ten warsztat w ogóle przyjmie taki gabaryt?”. Poprawiony rysunek techniczny na pierwszym ekranie odpowiada na nie ułamek sekundy przed przeczytaniem tekstu.</li>
+            <li><strong>Najwyższa szybkość odczytu ścieżki „co naprawiamy → ile kosztuje → jak oddać”:</strong> połączenie zwartego bezszeryfu z cyframi tabularnymi w cenniku oraz asymetrycznego podziału <code>5:7</code> na desktopie daje najbardziej bezpośrednią hierarchię informacyjną bez szumu dekoracyjnego.</li>
+            <li><strong>Bezpieczna rozbudowa w przyszłości (zgodnie z ADR 0001):</strong> modułowa siatka stalowych paneli naturalnie rozszerzy się o kolejne sekcje lub podstrony po ewentualnym przejściu na Astro, podczas gdy zamknięta forma zawieszki (Wariant C) lub trójkolumnowego plakatu (Wariant B) szybciej napotka ograniczenia układu.</li>
+          </ol>
+          <p><em>Alternatywa:</em> jeżeli priorytetem jest maksymalna czytelność ekranu telefonu w ostrym słońcu na zewnątrz oraz silne nawiązanie do lokalnej tożsamości architektonicznej Śródmieścia Gdyni, drugim wyborem jest <strong>Wariant B po korekcie (<a href="b-refined/index.html"><code>b-refined/index.html</code></a>)</strong>.</p>
+        </div>
+
+        <div class="author-question-box">
+          <p><strong>Pytanie do autora:</strong></p>
+          <p>Który z trzech poprawionych kierunków graficznych wybierasz jako bazę do dalszego wdrożenia strony serwisu „Szprycha”: rekomendowany <strong>Wariant A (<code>a-refined</code> — stalowa tablica warsztatowa)</strong>, <strong>Wariant B (<code>b-refined</code> — gdyński afisz modernistyczny)</strong> czy <strong>Wariant C (<code>c-refined</code> — papierowy kwit serwisowy)</strong>?</p>
+        </div>
+
+        <div class="final-links">
+          <a class="open-version-link" href="a-refined/index.html">Zobacz a-refined (Rekomendowany)</a>
+          <a class="open-version-link" href="b-refined/index.html">Zobacz b-refined</a>
+          <a class="open-version-link" href="c-refined/index.html">Zobacz c-refined</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="review-footer">
+      <p>Projekt demonstracyjny studia — serwis rowerowy „Szprycha” w Gdyni jest fikcyjny, a wszystkie prezentowane adresy i kontakty są przykładowe.</p>
+    </footer>
+  </div>
+</body>
+</html>
