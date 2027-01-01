@@ -16,3 +16,10 @@ Decyzje przekazywane każdej roli. Możesz je edytować.
 
 ## Bramki
 - Bramka 1: kierunek graficzny (2027-01-01, zlecenie d48817e6e87e)
+
+## Strona Szprycha w Astro według b-refined
+- Wdrażany wzorzec to `b-refined`; paleta, kroje i progi `48rem` i `64rem` bez zmian.
+- Zakresy godzin i skróty dni zawija klasa `.nowrap`; test wykrywa ich wystąpienie poza nią.
+- Nowy próg `max-width: 18em` obsługuje powiększony tekst na wąskim ekranie.
+- Fakty o produkcie zmienia się w `src/content/site.ts`. Odmieniony adres w kroku II jest tam zapisany osobno i trzeba go poprawiać razem z adresem.
+- QA powinno zacząć od nagłówka przy 320, 360 i 390 px oraz powiększenia tekstu do 200%.
