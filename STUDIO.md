@@ -31,3 +31,6 @@ Decyzje przekazywane każdej roli. Możesz je edytować.
 - Telefon i e-mail to dwa osobne pola i wystarczy wypełnić jedno.
 - Adres jest tylko w `contact`, więc uwaga z pamięci projektu o osobnej, odmienionej formie w kroku II jest nieaktualna.
 - Statycznych wariantów w `docs/variants/` nie zmieniałem, mają więc dawny adres i menu.
+
+## Bramki
+- Plaster przyjęty (2027-01-01, zlecenie bd715ddb7755)
