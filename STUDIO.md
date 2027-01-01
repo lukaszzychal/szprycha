@@ -13,3 +13,6 @@ Decyzje przekazywane każdej roli. Możesz je edytować.
 - Zachowano w wersjach `a-refined`, `b-refined` i `c-refined` wspólny kontrakt nawigacji i dostępności z oryginałów (`#main-content`, `#cennik`, `#kontakt`, `tel:500000000`, `mailto:serwis@szprycha.example`, cele dotykowe `>= 44 × 44 px` oraz kolejność DOM: zakres i CTA → cennik → jak oddać rower → ko
 - Dodano we wszystkich trzech wariantach po korekcie pośrednie progi RWD dla tabletów (`44rem`–`48rem`), eliminując rozciąganie przycisków CTA i kart kontaktu na pełną szerokość ekranu między telefonem a desktopem.
 - Na stronie porównawczej [docs/variants/index.html](file:///Users/lukaszzychal/Projects/agent-ai-software/data/worktrees/d48817e6e87e/task-design-refine/docs/variants/index.html) zachowano pełną dostępność klawiaturową osadzonych `<iframe>` (unikalny `title`, brak `tabindex="-1"` łamiącego regułę `fr
+
+## Bramki
+- Bramka 1: kierunek graficzny (2027-01-01, zlecenie d48817e6e87e)
