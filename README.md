@@ -32,7 +32,14 @@ Prices, opening hours, contact details, hand-over steps and the sample busy hour
 
 ## Hosting
 
-Any static file host can serve `dist/`. This repository does not deploy anything.
+Live demo: https://szprycha.lukaszzychal.dev (Cloudflare Pages, not indexed by search engines).
+
+`public/_headers` sets the security headers and `X-Robots-Tag: noindex`; `public/robots.txt` blocks crawlers. Any static file host can serve `dist/`. Deploy by hand:
+
+```sh
+npm run build
+npx wrangler pages deploy dist --project-name szprycha --branch main
+```
 
 ## Security
 
