@@ -1,0 +1,3 @@
+# Demo site with made-up business data: keep it out of search results.
+User-agent: *
+Disallow: /

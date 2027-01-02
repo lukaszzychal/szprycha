@@ -1,0 +1,31 @@
+---
+import { meta } from '../content/site';
+import '../styles/poster.css';
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Nie ma takiej strony · Szprycha</title>
+    <meta name="description" content={meta.description} />
+  </head>
+  <body>
+    <div class="poster-frame">
+      <div class="poster-inner">
+        <main id="main-content" class="poster-lead">
+          <span class="kicker">Błąd 404</span>
+          <h1>Nie ma takiej strony</h1>
+          <p class="lead-copy">Cennik, kontakt i rezerwacja są na stronie głównej.</p>
+          <a class="poster-cta" href="/">
+            <span>Wróć na stronę główną</span>
+            <span class="cta-glyph" aria-hidden="true">→</span>
+          </a>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
