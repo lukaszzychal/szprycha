@@ -575,9 +575,6 @@ a {
   .poster-lead {
     padding: 2.125rem 1.75rem 2.125rem 0;
     border-right: 1.5px solid var(--color-ink);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
   }
 
   .poster-cta {
